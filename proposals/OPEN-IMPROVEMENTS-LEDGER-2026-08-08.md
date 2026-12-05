@@ -116,7 +116,8 @@ single execution ledger for the science-first AAA completion branch.
     game also names the pocket's quartz smoky quartz, gives it morion as its base colour in the
     cavity view, and names its two feldspars albite, not sanidine; it shows all of that today in the
     one cavity setting where this pocket stays open, and in other scenarios at their defaults: both
-    are rules of the engines, and decision 1 asks whether they are meant (review rounds' runs, not
+    are rules of the engines, and decision 9 puts three questions about them, the first of which
+    bears on this bump (review rounds' runs, not
     committed). It is a bound on a rate and buys steps, not an end: where Simulation mode, Quick
     Play and Creative mode start the scenario it keeps the pocket under 0.7 full for the scenario's
     own 230 steps and 27–29 more; a run that goes on seals at step 304–306, on quartz, and
@@ -259,6 +260,17 @@ single execution ledger for the science-first AAA completion branch.
     drift stay on the bulk handle, the fluid that births read in 39 of Zen's 41 simulators
     and not the one that crystals grow from (its temperature write is undone by the next
     step; its pressure write does reach the crystals). No change is proposed.
+  - [ ] Rule on two rules of the engines that SC1's bound brings into view, and on
+    `gem_pegmatite`'s Albitization (the doc's §6, decision 9). The feldspar engine names a
+    crystal albite, with an albite's habit, while its zones debit potassium: 18 crystals of
+    `shigar_pegmatite`, `ouro_preto` and `bisbee` as shipped. A no made in the engine changes
+    what the baseline holds for `shigar_pegmatite` and `bisbee` and what SC1's bump would
+    commit, so it comes before that bump; a no made as a rename moves no run. The wall's dose
+    on quartz is meant, by its comment, its commit and Shigar's texts; open are when it
+    accrues, since a quartz in a full pocket takes none, and where it ends: at the cap, near
+    black, by way of a stretch the game names amethyst in this pocket, and in walls that are
+    `pegmatite` only as a stand-in as well (`ouro_preto`). No change is proposed (review rounds'
+    runs, not committed).
 
 ## P2 — scenario and content science
 

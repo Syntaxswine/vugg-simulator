@@ -1,9 +1,11 @@
 # Corrections to earlier versions of the simulation-side review (2026-11-09)
 
 This file is §9 of `REVIEW-SIMULATION-SIDE-2026-11-09.md`, which stands beside it. It was moved out
-of that document whole after the twenty-seventh review round, and its last block says what was
-changed in it then. "This document" below is that review, and a section number (§0 to §8) is one of
-its sections.
+of that document whole after the twenty-seventh review round, and the block for that round says what
+was changed in it then. Its blocks cite places that the document no longer has: §0's history of the
+rounds and §1's list of kinds, cut after that round, and what §5's traps said of earlier versions,
+cut after the twenty-eighth. "This document" below is that review, and a section number (§0 to §8)
+is one of its sections.
 
 Each version of this document has been reviewed, and each review found statements that were
 wrong. They are listed here in full, oldest first, so that a reader of an earlier version can see
@@ -1554,8 +1556,8 @@ twenty-sixth round's outputs, and those of the twenty-fifth that the commit cite
 with the author's re-runs of them, read the source lines cited, the pull request's text,
 its comments and its hosted runs, and made probes of its own. It found nothing that had
 to be fixed, six things that should be, and some smaller things. The corrections below
-were made after that round, and no round has reviewed them. More was cut this time than
-was added.
+were made after that round, in commit `38473b7a`, which the twenty-eighth round then
+reviewed (the next block). More was cut this time than was added.
 
 - Decision 1 put its new question of "this pocket" and of "the scenario's script". The
   two rules behind the renamings are the engines', and the shipped game shows both at
@@ -1595,9 +1597,8 @@ was added.
   full pocket's. Under the clamp a quartz stores a zone at every step and draws once, at
   step 30. §4 now says so, with the count at the eleven seeds.
 - Decision 1's "no course below that opens the pocket avoids both" was true of the two
-  taken together, and reads as if each course showed both. Three of the four other
-  courses avoid one. Decision 1 now says that each shows one of the two renamings, or
-  both.
+  taken together, and reads as if each course showed both. Two of the four other courses
+  avoid one. Decision 1 now says that each shows one of the two renamings, or both.
 - Smaller: the text that Simulation mode shows at the end of a run is shown once the
   player clicks to read it, and §3.4 says so; that text is no longer called "the
   summary", which this document uses for the per-species summary a baseline stores; a
@@ -1635,3 +1636,82 @@ was added.
   other values beyond the three seeds and at the ten shape seeds; the three other
   scenarios' feldspars and `ouro_preto`'s quartz in any cavity, mode or seed but the
   form's defaults and the three seeds; and anything on main.
+
+**Corrections to the twenty-eighth version** (commit `38473b7a`). Its twenty-eighth
+review round was limited to that commit, which changed text alone and moved this section
+to a file of its own. It compared the commit with the one before it, read the source
+lines cited and the commits behind three of them, the pull request's text, its comments
+and its hosted runs, ran two of the twenty-seventh round's scripts again, and made
+probes of its own. It found nothing that had to be fixed, eight things that should be,
+and some smaller things. The corrections below were made after that round, and no round
+has reviewed them.
+
+- Decision 1 quoted the comment over the quartz's dose by its last clause, "so
+  background dose tips quartz to morion but never to metamict", and asked whether a
+  pegmatite wall is meant to take a quartz to the cap. The comment's first clause has
+  the dose accrue at "every step the crystal sits in the host"; the commit that wrote it
+  (`2d1abc1e`, found by `git log -S`) calls smoky colour in pegmatite-hosted quartz
+  geologically correct; Shigar's texts and a test of that scenario rely on the dose, and
+  this scenario's notes name smoky quartz pockets; and the commit that staged an
+  engine's writes is a later one (`46f755d9`). So the dose is meant, and what is open is
+  narrower: when it accrues, and where it ends. The question is put that way in a
+  decision of its own, decision 9, with the comment whole, and decision 7 points there
+  for the one field of a full pocket's drops that the source speaks for.
+- Decision 1 said of its first question that "an answer of no reaches those 18 crystals
+  as well", and nothing of what a no costs. The fork that names a feldspar also writes
+  its habit and forms and picks the zone's note. The round ran two ways of making a no
+  (not committed; run again here, the same but for the seconds they print). With the
+  name alone replaced, no run moves. With the engine on its K-feldspar side at every
+  call, six of the nine shipped runs of `shigar_pegmatite`, `ouro_preto` and `bisbee`
+  end otherwise, and under SC1's bound six of eleven do, with the pocket 25.8 to 31.3 %
+  full at step 230 where the bound alone leaves it 36.0 to 42.1 %. Decision 9 says so,
+  cites the comment over the supersaturation on what the species is, which the text had
+  not, and says that the 18 are not one case. Decision 6 and the ledger say that such a
+  change comes before SC1's bump, and decision 1, §0, the report line and the banner
+  that it would change what that bump commits.
+- The decision's heading and each list of what awaits the owner said "two rules" where
+  its paragraph put three questions, and the paragraph said that none of them was SC1's
+  to settle. The three are now decision 9, and the document, the banner and the pull
+  request count nine decisions.
+- Three things cut after the twenty-seventh round were things the questions need. The
+  stretch in which the game names a dosed quartz amethyst is in decision 9, from a run
+  of the round's that reads the name at the end of each step. What a Zen run under the
+  bound is named, and that the clamp's names are the same in the form's vug and pocket
+  settings and stepped on to step 310, are back in §4, in a sentence each. The block
+  above did not list the Zen names among what it cut.
+- §0 said nothing of decision 7 once its history of the rounds was cut. It has a
+  paragraph on it now.
+- §1 said "Five other things do" of what rests on runs that are not in the tree, and
+  there are more, decision 7's counts of what a full pocket drops among them. It says
+  "among them" now.
+- §0 and the pull request said that this section lists every correction "with the
+  wording it replaced". By the round's count 83 of its 210 entries quote nothing. The
+  words are cut.
+- §3.4 said of the crystals that hold no solid "231 and 48 of them". Those are the ones
+  that end on a call the pocket dropped; 341 and 154 crystals are on record with no
+  solid in those runs. And the narrative reads the forms as well as the habit and the
+  twin. Both are corrected.
+- Smaller: the feldspar engine names "at each call that proposes growth", in §4 as in
+  §3.4; the comment on the dose is cited at `:25` to `:27`; decision 1 no longer says
+  that the bound shows what the two rules do "in any pocket that goes on storing zones",
+  which was more than was run; at step 30 the pocket does not cool through 573 °C, the
+  scenario's event sets it to 560 °C; of `ouro_preto`'s nine smoky quartz in each run
+  six are the same crystals; the one amethyst of the shipped runs has its rule beside it
+  again; the block above said "Three of the four other courses avoid one", and two do;
+  that block's opening now names its commit, and it had not listed the report line's
+  clause on the two rules, §1's count of five or the rewording of the crystals with no
+  solid; this file's head says which places of the document its blocks cite that are
+  gone; on the pull request the line that splits Zen's text is `:442`; and §7 says what
+  the round ran, and §8's counts are one commit further on.
+- Cut: from §5, trap 22's account of versions seven to twenty, which this section holds,
+  with its rules kept; and the sentences of traps 11, 13, 17, 19 and 23 that told what
+  an earlier version had done.
+- Not taken up: the round's other cuts, in §3.4's sixth and seventh notes and of
+  decision 1's names under the other courses; a third way of answering decision 9's
+  first question, by sending a sodic fluid to the albite engine; either change to the
+  feldspar engine in the scenarios not run; what this pocket's quartz was named between
+  the commit that wrote the dose and the one that staged it; whether a mode shows the
+  amethyst stretch to a player; what an answer about where the dose ends would change in
+  SC1's bump and in decision 6's place for pull request 50; a committed probe for any of
+  this; the twenty-seventh round's note that the listing heads the four crystals named
+  albite "FELDSPAR" and "ALBITE"; and anything on main.

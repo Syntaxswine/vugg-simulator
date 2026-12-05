@@ -13,7 +13,7 @@ tree is identical to that of `c2651d4f`, an ancestor of this base, so it holds n
 lacks.
 **Asked by the boss, 2026-11-09:** "take a look at vugg simulator and see if you see any improvements
 of the simulation side of things."
-**Awaits the boss:** the eight decisions in §6. No fix is applied here. SC1, SC2 and SC3 are each a
+**Awaits the boss:** the nine decisions in §6. No fix is applied here. SC1, SC2 and SC3 are each a
 SIM bump with a shape to choose. §4 previews each of them by A/B, and says where a preview is
 missing.
 
@@ -133,11 +133,12 @@ sets out and §6 puts to the owner.
   named smoky quartz and takes morion, near black, as its base colour in the cavity view,
   and the two feldspars, sanidine today, are named albite. The game shows both already in
   the one cavity setting where this pocket does not plug, and in other scenarios at their
-  defaults: both come of rules of the engines, which decision 1 puts to the owner. Its
-  value, 7, is the one this review previewed, and it is one of a range: in the scenario's
-  own cavity the bump's acceptance lines are met by every whole value from 5 to 9, with the
-  same gems and with more or fewer steps to spare. In ten other cavities of that size, which
-  the form's Shape Seed box draws, they are met by 5 to 8, and 9 fails in two (§4, SC1).
+  defaults: both come of rules of the engines. Decision 9 puts three questions about them to
+  the owner, and one answer to the first would change what this bump commits. Its value, 7,
+  is the one this review previewed, and it is one of a range: in the scenario's own cavity
+  the bump's acceptance lines are met by every whole value from 5 to 9, with the same gems
+  and with more or fewer steps to spare. In ten other cavities of that size, which the
+  form's Shape Seed box draws, they are met by 5 to 8, and 9 fails in two (§4, SC1).
 
   It is a bound on a rate, so it buys steps and not an end, and how many depends on the
   cavity. In the scenario's own cavity, where Simulation mode and Creative mode start the
@@ -182,9 +183,15 @@ sets out and §6 puts to the owner.
   millimetre in a Zen run of the scenario, whose pocket is full by step 200, and one of 21
   to 23 mm in a Zen run of `schneeberg`.
 
-**This document has been corrected twenty-seven times, each time by its own review round.** Rounds
-12, 14 and 20 to 27 found nothing that had to be fixed. §9 lists what each round found and every
-correction, with the wording it replaced; it is kept in a file of its own beside this one,
+Two things met on the way are in §3.4's sixth and seventh notes, and nothing is proposed for either:
+what the growth loop does once a pocket is full, where it cuts a crystal's zone to the room left,
+down to 10⁻¹² µm, or drops it with what the engine wrote for it; and a choice in the weathering
+epilogue that the fourteenth digit of a sum decides. Decision 7 puts both to the owner, with three
+authored values that sit exactly on a threshold.
+
+**This document has been corrected twenty-eight times, each time by its own review round.** Rounds
+12, 14 and 20 to 28 found nothing that had to be fixed. §9 lists what each round found and what was
+corrected; it is kept in a file of its own beside this one,
 `REVIEW-SIMULATION-SIDE-2026-11-09-CORRECTIONS.md`.
 
 ## 1. What was run
@@ -320,10 +327,12 @@ checked against that round's output file, and it cannot be reproduced from the c
 a reader has this document's word for it. In §1 to §8 each such statement says *not committed*
 where it stands. §9 lists what each round found, and the runs it cites there are the rounds'
 own unless an entry says a probe here now makes them. No recommendation of §4 rests on such a
-run. Five other things do: the predictions of which census controls SC2 and SC3 flip, what
-SC1's bound does to how the pocket's quartz and feldspars are shown, what decision 1 says of
-the two engine rules behind that, decision 6's place for pull request 50, and the direct
-evidence that the walls of v160 held no radiogenic lead.
+run. Other things that this document puts to the owner do, among them the predictions of which
+census controls SC2 and SC3 flip, what SC1's bound does to how the pocket's quartz and
+feldspars are shown, what decision 9 says of the two engine rules behind that and of what an
+answer to its first question costs, decision 7's counts of what a full pocket drops, decision
+6's place for pull request 50, and the direct evidence that the walls of v160 held no
+radiogenic lead.
 
 ## 2. The structural reading
 
@@ -1793,13 +1802,13 @@ last wrote. With what its engine wrote at its last call, which the pocket droppe
 on one crystal at a time, that listing reads otherwise for 111 of the vug's 128 crystals
 with solid that end on such a call, and for 32 of the 39 in the own cavities, each time
 by the habit, the forms or the twin. It lists the crystals that hold no solid as well,
-231 and 48 of them, and reads otherwise for each. A last call understates the twin,
-which the quartz engine draws again at each step of a full pocket (above): with every
-dropped write given when it was made, each of the eight quartz with solid in
-`gem_pegmatite`'s own cavity ends twinned, where the last call twins six. The narrative
-under the listing reads the habit and the twin for some minerals, and it reads the next
-two fields (the twenty-sixth and twenty-seventh rounds' runs, not committed; run again
-here, the same but for the seconds they print).
+and reads otherwise for each of the 231 and 48 of them that end on such a call. A last
+call understates the twin, which the quartz engine draws again at each step of a full
+pocket (above): with every dropped write given when it was made, each of the eight
+quartz with solid in `gem_pegmatite`'s own cavity ends twinned, where the last call
+twins six. The narrative under the listing reads the habit, the forms and the twin for
+some minerals, and it reads the next two fields (the twenty-sixth and twenty-seventh
+rounds' runs, not committed; run again here, the same but for the seconds they print).
 
 The second is a quartz's radiation damage. Where the wall doses its quartz, the quartz
 engine writes it at each call made while the fluid holds more than 1 ppm of Al, as the
@@ -2584,8 +2593,8 @@ What it costs.
   of the engines. The quartz engine adds the wall's dose to a quartz with each zone that is
   accepted, 0.0072 in this broth, and holds the sum under 0.7, so a quartz stands at that cap from
   its ninety-eighth zone on, with the bound or without it (`js/59-engines-silicate.ts:40` to `:44`).
-  The feldspar engine names its crystal albite at each call at which the crystal's fluid holds less
-  K than Na, and each zone of that engine debits potassium (`:224`, `:264`;
+  The feldspar engine names its crystal albite at each call that proposes growth while the crystal's
+  fluid holds less K than Na, and each zone of that engine debits potassium (`:224`, `:264`;
   `js/19-mineral-stoichiometry.ts:160`). The shipped game shows both today. At the form's defaults,
   at the three seeds, each of the 18 crystals of the feldspar engine that hold solid in
   `shigar_pegmatite`, `ouro_preto` and `bisbee` ends named albite, and each of the 2,088 zones they
@@ -2595,15 +2604,21 @@ What it costs.
   stand at 0.70 and read morion, with the narrator's faulty sentence for each, and the two feldspars
   are named albite; with the clamp at 7 there, the name, the card colour and the base colour differ
   for none of the 82 crystals that hold solid in both runs, and none of the 53 that hold it in one
-  run alone is a quartz or a feldspar. The plug of F1 is what hides both at this scenario's
+  run alone is a quartz or a feldspar. In the form's vug and pocket settings, and in the own cavity
+  stepped on to step 310, the clamp names each of the nine quartz with solid smoky quartz and each
+  of the six feldspars albite as well. The plug of F1 is what hides both at this scenario's
   defaults. Under the bound they hold at each of eleven growth seeds: 33 quartz of 33 are named
   smoky quartz and 22 feldspars of 22 albite, where the shipped runs have 26 quartz with solid, 19
-  rock crystal, six milky and one amethyst, and 22 sanidine. Two runs could have refuted the reading
-  and do not. Under the rind each feldspar stores one zone and stays sanidine, and the nine quartz
-  are dosed on to smoky quartz. A Zen run fires no event, and in one that carries the bound the
-  feldspar engine writes no albite (the twenty-fifth to twenty-seventh review rounds' runs, not
-  committed; run again here, the same but for the seconds they print). What the two rules leave the
-  owner is in decision 1.
+  rock crystal, six milky and one amethyst, the game's name for a quartz with iron at a damage above
+  0.1 and short of smoky quartz's 0.3 (`js/12-mineral-art.ts:280`, `:281`), and 22 sanidine. Two
+  runs could have refuted the reading and do not. Under the rind each feldspar stores one zone and
+  stays sanidine, and the nine quartz are dosed on to smoky quartz. A Zen run fires no event, and in
+  one that carries the bound the feldspar engine writes no albite: at the three seeds the six
+  feldspars of such runs end named microcline and their ten quartz smoky quartz, morion in the
+  cavity view, where the shipped Zen runs, which seal at step 32 or 33, hold six sanidine and nine
+  quartz named amethyst (the twenty-fifth to twenty-seventh review rounds' runs, not committed; run
+  again here, the same but for the seconds they print). What the two rules leave the owner is in
+  decision 9.
 - *What the card prints beside the name changes for more.* For the pocket's five other minerals the
   game has no variety name and one card colour, whatever a run did (`js/12-mineral-art.ts:264`,
   `:271`), so a comparison of names says nothing of them, and topaz is new (above). The habit and
@@ -2613,9 +2628,10 @@ What it costs.
   under the clamp alone, and one, a spodumene of 0.01 mm, as shipped alone. At the three seeds the
   quartz are prismatic with the Dauphiné twin of the inversion where the shipped ones are β-quartz
   bipyramids, untwinned. Under the clamp a quartz stores a zone at every step, so that twin is drawn
-  once, at seven in ten, at step 30, where the pocket cools through 573 °C: at the eleven seeds 24
-  of the 29 quartz that drew it carry it, and the four that were Brazil twins from the start did not
-  draw (`js/59-engines-silicate.ts:139`; the twenty-fifth to twenty-seventh review rounds' runs, not
+  once, at seven in ten, at step 30, where the scenario's event sets the pocket to 560 °C from 582
+  to 585 °C the step before (`js/70e-pegmatite-gem.ts:67`): at the eleven seeds 24 of the 29 quartz
+  that drew it carry it, and the four that were Brazil twins from the start did not draw
+  (`js/59-engines-silicate.ts:139`; the twenty-fifth to twenty-eighth review rounds' runs, not
   committed; run again here, the same but for the seconds they print).
 - *The new field needs a class.* The Creative lever audit fails on a scenario field it holds no
   class for. `tiger_eye_stage` is classed there as a process input, not a Creative control, and
@@ -2788,7 +2804,8 @@ Pre-registered acceptance for SC1's bump, as recommended:
   scenario: the review rounds' scripts read all of these, and the bump needs an instrument of
   its own for them. With the clamp written in the two engines the quartz are named smoky quartz
   and take morion as their base colour, and the feldspars are named albite (above), by two rules
-  of the engines that decision 1 puts to the owner.
+  of the engines. Decision 9 has the questions those leave, and an answer of no to its first,
+  made in the engine, would change these readings and the bump's other numbers.
 - The census controls `space+end` (positive) and `time` (negative) fail, and the same commit
   rewrites them.
 - No other scenario's entry in the regenerated seed-42 baseline differs from today's. The bound
@@ -3533,16 +3550,14 @@ without a control (§1 lists them) stays labelled as one.
     counts with the shipped arm's and flags a difference (§7).
 11. **A record is not a crystal.** A crystal that has dissolved away stays in the crystal list,
     and the baseline's summary counts it. An A/B that asks whether a species is still there has
-    to ask for solid. The third version of this document asked for a record, and reported a clamp
-    that leaves `schneeberg` without three of its expected species at seed 1 and two at seed 2 as
-    losing none (§4, SC1).
+    to ask for solid (§4, SC1).
 12. **Adding and then subtracting is not restoring.** (30 + a) − a need not be 30, and three σ
     functions here have an authored value sitting exactly on their threshold (§3.4). An arm, or a
     fix, that undoes a write has to put the old value back.
 13. **Lead has to reach both fluids.** Births read the bulk handle and growth reads the cell
     (§2.3, §2.1). Lead on the bulk handle alone admits crystals that cannot grow, which is F3.
-    Lead put into one cell changes no birth: a release into the uraninite's own cell, which the
-    third version recommended, never reaches the fluid that births read (§4, SC3).
+    Lead put into one cell changes no birth: a release into the uraninite's own cell never
+    reaches the fluid that births read (§4, SC3).
 14. **A species that newly appears can fail the locality gate.** The gate holds each scenario to
     its tiers, and an aspirational species is one the scenario says it does not grow. A fix that
     makes one appear is doing what was hoped for and fails the gate until the tier is changed:
@@ -3564,16 +3579,13 @@ without a control (§1 lists them) stays labelled as one.
     At seed 1 the share with both is 0.61, a hundredth above the step, so a small change to
     either could put it back under. Whichever of the two lands second has to be previewed on
     the tree the first leaves, and neither's acceptance should pin that crystal's size.
-17. **A value has more than one reader, and they read at different grains. Search for reads
-    of the field, not for the value's text.** The feldspar engine notes a zone as amazonite.
-    The card names the whole crystal by any one noted zone; the Zone History bar colours each
-    zone by its own note; the step log and five lists of zones print whatever note a zone
-    carries; the cavity view's body colour does not read it at all (§4, SC3). The fifth
-    version of this document counted millimetres, the sixth looked at the card and the seventh
-    at the bar, and each called what it had looked at what the player sees. The seventh had
-    searched for the word "amazonite", which cannot find a line that prints any note. List
-    the readers by a search for reads of the field, run each through the game's own code, and
-    say which were only read.
+17. **A value has more than one reader, and they read at different grains. Search for reads of
+    the field, not for the value's text.** The feldspar engine notes a zone as amazonite. The
+    card names the whole crystal by any one noted zone; the Zone History bar colours each zone
+    by its own note; the step log and five lists of zones print whatever note a zone carries;
+    the cavity view's body colour does not read it at all (§4, SC3). List the readers by a
+    search for reads of the field, run each through the game's own code, and say which were
+    only read.
 18. **A count of the places that say a thing is the first claim to go wrong.** This document
     has said that `radioactive_pegmatite` promises galena in two places, then in four, and both
     counts were short (§3.3). Give the list a search finds, say it is a list, and make the
@@ -3582,13 +3594,10 @@ without a control (§1 lists them) stays labelled as one.
     are not one simulator.** Zen mode rebuilds a scenario's conditions without the object, and
     runs at a fifth of the time scale. Random Vugg builds a fluid with no scenario at all. A
     scenario opened in Creative mode keeps the object and gains a carbonate boundary (§3.1;
-    §4, SC1). The sixth version measured Zen at Simulation mode's clock and drew a conclusion
-    from it that the right clock reverses. Before measuring a mode, read what its entry
-    sets, what ends its runs, and every box on its form that reaches the constructor.
-    Simulation mode's form has a Cavity Size select beside its Time Steps box. The seventh
-    version of this document read neither and the eighth read one. Random Vugg's page has a
-    size select of its own, which opens on a setting that draws the class, and the ninth
-    version had run one class of its three.
+    §4, SC1). Before measuring a mode, read what its entry sets, what ends its runs, and every
+    box on its form that reaches the constructor. Simulation mode's form has a Cavity Size
+    select beside its Time Steps box. Random Vugg's page has a size select of its own, which
+    opens on a setting that draws the class.
 20. **Shrinking a large crystal un-buries its neighbours.** `schneeberg`'s 27 mm feldspars
     enclose small sulfides and native elements, which keep their solid inside them, and two of
     the three uraninites, which stop writing lead once enclosed. A clamp that makes the
@@ -3612,122 +3621,47 @@ without a control (§1 lists them) stays labelled as one.
     or 29 steps later and seals at step 305 or 306. In the smallest cavity Simulation mode
     offers it is full at step 97 to 99, inside the scenario's own length. Simulation mode's
     Time Steps box can lengthen a run, Creative mode has no last step, and Zen has no end.
-    The seventh version of this document read the clamp at 230 steps and at 400, and wrote
-    "cure" and "never fills". The eighth read it in one cavity. An acceptance line for such a
-    bound has to be one that a loose value fails: the seventh version's line for Zen was met
-    by a clamp of 95 (the seventh review round's run, not committed), and the eighth's is
-    still met by one of 11, which the first line refuses. Give the horizon, and say what sets it. Here that is quartz in the scenario's
-    own modes and the pair in Zen (§4, SC1). And before the value is blamed for a failure,
-    run a tighter one. The ninth version saw the bound fail in the 15 mm vug and called it
-    too loose for that cavity. With the pair holding no solid at all the vug is full at step
-    174 to 176, on quartz and tourmaline: no value of the bound alone was there to find.
-    The tenth version then wrote that no course would hold that vug either, having run each
-    course alone. A pair of them does, at a price (§4, SC1). "Nothing does" is a claim
-    about every run that was not made. Write what was run. The eleventh version said of
-    that pair that the preview could not stand for its clamp, from a reading of the engine.
-    Run beside a clamp written into the engine, the preview ends within a point of it and
-    reaches the same verdict (§7). A preview that is doubted has to be run against the
-    thing it stands for. The twelfth version then called the two forms "one run" at 2 and
-    above, having compared their sizes and their fill. Compared zone by zone they differ in
-    albite's trace Al. Say what was compared. That version also left SC2's preview, a
-    wrapper of the same kind, unrun against its law; run, it parts from it in one scenario
-    (§4, SC2). And its acceptance lines refused a bound that was too loose and none that
-    was too tight: a clamp of 1, which leaves feldspars of 3.5 mm, met them all. A line for
-    a bound has to fail on both sides of the value. The thirteenth version added a floor
-    for the pair and wrote a rule for the value, "the loosest that keeps the pocket open
-    for its run", with no value run between 7 and 11. Run at every whole value, the rule
-    gives 9, and the lines admit 5 to 9. A rule for a value is a claim about the values
-    between the ones that were run. And its probe for SC2 had not run the law. It took the
-    preview's zones and refused them where a reading of the engines said the engine would.
-    An emulation built from a reading is still the reading. The engine now computes the
-    law itself, and made that way two more pairs part, by rounding alone. The fourteenth
-    version reported that parting, wrote that its cause "was not traced", and bounded it
-    all the same: "at three times the constant". Traced, the cause is an enclosure that a
-    layer of 10⁻¹¹ µm licenses in a full pocket, and it decides the shipped run of that
-    scenario at the same two seeds (§3.4). An effect whose cause is not known has no
-    boundary to state. That version also wrote the range, 5 to 9, from runs in the
-    scenario's own cavity, when the value it widened, 7, had been held to ten other shape
-    seeds. At those ten, 9 fails at two (§4, SC1). A range for a value is read wherever the
-    value was read. The fifteenth version then counted how far that enclosure reaches in
-    each scenario's own cavity, and wrote the count as the fleet's. In the form's 15 mm
-    vug the layer is in another scenario at all three seeds, and four nudges move 51 runs
-    where in the own cavities they move 11 (§3.4). A count is of the cavities it was made
-    in, which is this trap's own title. That version also read zeros under four factors as
-    absences, and twelve factors find what the four miss. The sixteenth version counted
-    what such a zone decides through the host of an enclosure, when the function that
-    reads the host reads the guest's zones too, and at that vug the guest's side decides
-    more (§3.4). A test reads everything it reads: count each. It also set two runs'
-    crystals side by side by their place in a list, which names two different crystals
-    once the runs have parted, and it read "no gap" from bins when all of one bin sat at
-    its bottom. Pair things by what they are, and look inside a bin before saying what
-    lies between two of them. The seventeenth version paired the crystals again, by
-    number and birth, and so left out every crystal the two runs number apart. It also wrote
-    "three roads" for the three things its own test compares, when a zone that is
-    accepted sets a fourth, the crystal's habit. A list of the ways a thing can happen
-    says that there are no others. Say what was followed, and beside every count name
-    what the test that made it cannot see. The eighteenth version reported a second
-    fault in that key: two fields that its anchor was said not to have. The anchor has
-    them, as getters that a listing of its keys does not show
-    (`js/23c-geometry-surface-anchor.ts:222`), and the fault was the report's. Read the
-    value, not the list of names. A count that will not fit is a finding to open and not
-    a remainder to explain: a key with no cell of the wall in it had made 75 pairs (a
-    scratch run, not committed) where the seventeenth round's key had made 74 (its own
-    output, not committed either; `probe-vug-parting.txt` has the same 74), and that was
-    the sign.
-    The nineteenth version answered a sentence that implied too much with one that denied
-    too much. It wrote that no run had followed a habit set by a residue into a fill, of a
-    run it had itself made again, whose header says that it reads the fill. Before
-    writing that no run did a thing, read what the runs at hand read. The twentieth
-    version then counted what such a habit decides by one of its readers, the volume its
-    zone is stored with, where an etch reads the habit itself. A count made by one route
-    says which route.
+    Give the horizon, and say what sets it. Here that is quartz in the scenario's own modes
+    and the pair in Zen (§4, SC1). An acceptance line for such a bound has to be one that a
+    loose value fails, and the lines together have to fail on both sides of the value: §4's
+    line for Zen is met by a clamp of 11, which its first line refuses, and before the pair
+    had a floor a clamp of 1, which leaves feldspars of 3.5 mm, met every line. A range for a
+    value is read wherever the value was read, and a count is of the cavities it was made in.
+    §9 has, version by version, how each of these was learnt.
 23. **One scenario has no pocket to fill.** `great_salt_plains` authors an open system, and
     the step reads its fill as 0: it is never dampened for fill and never sealed
     (`js/85-simulator.ts:501`). `get_vug_fill` still returns its crystals' volume over the
     wall's capacity, so a count of pockets taken from that number takes the plain for a
     full one as soon as its crystals outgrow the wall, which at the form's vug setting they
     do 27 to 29 times over. The census leaves an open system out of "pocket full"
-    (`tools/sim-side-census.mjs:890`). The fleet probe of the eleventh version did not, and
-    its headline count was one too high. Count a pocket as full by the fill the step reads.
+    (`tools/sim-side-census.mjs:890`). Count a pocket as full by the fill the step reads.
 
 ## 6. Decisions for the boss
 
-1. **SC1: whether to bound the feldspar pair now, where the bound lives, its value, topaz's tier,
-   and two rules of the engines that the bound brings into view.** Recommended: a clamp on the rate
-   authored on `gem_pegmatite` alone, at E = 7. It changes one baseline and leaves every other
-   scenario as it is, Shigar's 270 mm albite and `radioactive_pegmatite`'s plug included. It is a
-   calibration constant on one scenario, and SC4 is what would remove the need for it. It comes with
-   a ruling: topaz, aspirational in that scenario today, appears at all three of the locality gate's
-   seeds, so the bump has to promote it and rewrite its rationale, and a promoted topaz binds later
-   changes. It also changes how two of the pocket's minerals are shown. With the pocket open the
-   quartz goes on taking the wall's dose, to the engine's cap: the game names it smoky quartz and
-   gives it morion, near black, as its base colour in the cavity view, where the shipped quartz is
-   rock crystal or milky quartz at the three seeds and clear in that view. The two feldspars go on
-   growing past the scenario's Albitization event, and the game names both albite where it names
-   them sanidine. At eleven seeds that is each of the 33 quartz and each of the 22 feldspars. And
-   the run's narrative then prints, for each quartz, a sentence of the shipped narrator that names a
-   uraninite the pocket does not hold and leaves two placeholders unfilled, which pull request 50
-   rewrites (§4, SC1; four review rounds' runs and two scratch runs, not committed).
+1. **SC1: whether to bound the feldspar pair now, where the bound lives, its value and topaz's
+   tier.** Recommended: a clamp on the rate authored on `gem_pegmatite` alone, at E = 7. It changes
+   one baseline and leaves every other scenario as it is, Shigar's 270 mm albite and
+   `radioactive_pegmatite`'s plug included. It is a calibration constant on one scenario, and SC4 is
+   what would remove the need for it. It comes with a ruling: topaz, aspirational in that scenario
+   today, appears at all three of the locality gate's seeds, so the bump has to promote it and
+   rewrite its rationale, and a promoted topaz binds later changes. It also changes how two of the
+   pocket's minerals are shown. With the pocket open the quartz goes on taking the wall's dose, to
+   the engine's cap: the game names it smoky quartz and gives it morion, near black, as its base
+   colour in the cavity view, where the shipped quartz is rock crystal or milky quartz at the three
+   seeds and clear in that view. The two feldspars go on growing past the scenario's Albitization
+   event, and the game names both albite where it names them sanidine. At eleven seeds that is each
+   of the 33 quartz and each of the 22 feldspars. And the run's narrative then prints, for each
+   quartz, a sentence of the shipped narrator that names a uraninite the pocket does not hold and
+   leaves two placeholders unfilled, which pull request 50 rewrites (§4, SC1; four review rounds'
+   runs and two scratch runs, not committed).
 
-   Neither renaming is the bound's own doing, and neither rule is this scenario's. The quartz engine
-   adds the wall's dose with each zone a quartz stores, which in this broth takes it to the cap of
-   0.7 in 98 zones, and the feldspar engine names its crystal albite wherever the fluid at its cell
-   holds less K than Na, while every zone it stores debits potassium. The shipped game shows both at
-   the form's defaults today, the name on each of that engine's 18 crystals with solid in
-   `shigar_pegmatite`, `ouro_preto` and `bisbee` at the three seeds and the morion on quartz of
-   `ouro_preto`, and it shows both in this scenario's cave setting, where the pocket does not plug
-   (§4, SC1; three review rounds' runs, not committed). Each course below that opens the pocket
-   shows one of the two renamings, or both. So the bound brings into this scenario's default view
-   what the two rules do in any pocket that goes on storing zones, and that leaves the owner three
-   questions, none of them SC1's to settle. Whether the feldspar engine is meant to name a crystal
-   albite while its zones debit potassium: an answer of no reaches those 18 crystals as well.
-   Whether a pegmatite wall is meant to take a quartz to the cap in 98 of its zones: the engine's
-   comment has the cap itself as meant, set "so background dose tips quartz to morion but never to
-   metamict" (`js/59-engines-silicate.ts:26`). And whether two K-feldspars that grow on under the
-   name albite are what this scenario's script means by its Albitization, which it describes as
-   "K-feldspar -> albite replacement cascade" and whose event text has microcline dissolving and
-   albite precipitating in its place (`data/scenarios.json5:2158`; `js/70e-pegmatite-gem.ts:78`; all
-   three read, not run).
+   Neither renaming is the bound's own doing, and neither rule is this scenario's. The shipped game
+   shows both at the form's defaults in other scenarios, and in this scenario's cave setting, where
+   the pocket does not plug (§4, SC1; three review rounds' runs, not committed). Each course below
+   that opens the pocket shows one of the two renamings, or both. What the two rules leave the owner
+   is decision 9. One answer there bears on this bump: if the feldspar engine is changed so that it
+   no longer takes its sodium side, the numbers given here for the bound move with it, and so does
+   the baseline the bump would commit.
 
    The value is a choice inside a range. In the scenario's own cavity the acceptance lines
    of §4 are met by every whole value from 5 to 9, and they pick none. At 5 the pocket has
@@ -3809,15 +3743,15 @@ without a control (§1 lists them) stays labelled as one.
    baseline it changes, each of the 36 feldspars with solid is named and coloured as shipped at
    those seeds, 18 of them albite either way, and the one pocket whose quartz are named or
    coloured otherwise is `ouro_preto`'s. At the three seeds it holds 19 quartz with solid as
-   shipped and 16 under the clamp, nine of them named smoky quartz either way, and five read
-   morion in the cavity view, and in the narrative, where four do. Crystal by crystal, of the
-   805 that hold solid in both runs two of its quartz are renamed smoky quartz and two more go
-   from smoky to morion, and eleven of its quartz are among the 231 that hold solid in one run
-   alone (the twenty-fifth to twenty-seventh review rounds' runs, not committed; run again
-   here, the same but for the seconds they print). Factor caps and the per-factor root are
-   refused by the preview. The owner's directive of 2026-05-06, "when in doubt, defer to the
-   actual geology", took a cap on a crystal's size out of the simulator. Whether a bound on a
-   rate falls under it is the owner's to say (§4, SC1).
+   shipped and 16 under the clamp, nine named smoky quartz in each, six of them the same
+   crystals, and five read morion in the cavity view, and in the narrative, where four do.
+   Crystal by crystal, of the 805 that hold solid in both runs two of its quartz are renamed
+   smoky quartz and two more go from smoky to morion, and eleven of its quartz are among the
+   231 that hold solid in one run alone (the twenty-fifth to twenty-seventh review rounds'
+   runs, not committed; run again here, the same but for the seconds they print). Factor caps
+   and the per-factor root are refused by the preview. The owner's directive of 2026-05-06,
+   "when in doubt, defer to the actual geology", took a cap on a crystal's size out of the
+   simulator. Whether a bound on a rate falls under it is the owner's to say (§4, SC1).
 2. **SC2's constant:** keep each k and let galena shrink where its fluid is barely saturated, or
    re-fit k at one reference scenario. And whether the galena of `reactive_wall` and
    `sunnyside_american_tunnel` should then be grown by a sourced change to the fluid or accepted
@@ -3870,7 +3804,9 @@ without a control (§1 lists them) stays labelled as one.
    tree the first leaves (trap 16). SC4 after the ruling on 4. SC1's bump should follow pull request
    50, which rewrites the narrator's smoky and morion sentences: under the bound this scenario's
    narrative prints the faulty one for each of its quartz (decision 1; the pull request was read
-   here, not run). Story-pocket WP8(b) waits on none of them, and should not be tested on
+   here, not run). A change to the feldspar engine's fork, if decision 9's first question is
+   answered that way, would come before SC1's bump as well: it moves that bump's numbers and the
+   baseline it commits. Story-pocket WP8(b) waits on none of them, and should not be tested on
    `gem_pegmatite`'s tourmaline (trap 4).
 7. **Three authored values on an edge, and two outcomes that rounding picks (§3.4).**
    Whether the step-160 seal of `supergene_oxidation` is meant to leave the wall cells
@@ -3914,10 +3850,11 @@ without a control (§1 lists them) stays labelled as one.
    text that Simulation mode shows at the end of a run: in `gem_pegmatite`'s own cavity,
    with the dropped doses given the quartz would be shown as smoky quartz, and with the
    engine's last name the two feldspars as albite, which neither is at the form's
-   defaults. Nothing was previewed for this side. The gives made were of one field each,
-   and with every dropped field given to its crystal 5 of the 48 runs at the vug end
-   otherwise in a size, each through a habit (five review rounds' counts, not committed;
-   §3.4).
+   defaults. For the dose the source has an answer of its own: the comment over the rule
+   has it accrue at every step the quartz sits in its host (decision 9). Nothing was
+   previewed for this side. The gives made were of one field each, and with every
+   dropped field given to its crystal 5 of the 48 runs at the vug end otherwise in a
+   size, each through a habit (five review rounds' counts, not committed; §3.4).
 
    Four nudges of a part in 10¹³ or less move 51 of 492 runs at the vug, in nine
    scenarios, in a size or in the bulk fluid. In the eight whose pocket fills, 53 of the
@@ -3967,6 +3904,94 @@ without a control (§1 lists them) stays labelled as one.
    (decision 3). Whether Zen is
    meant to run a scenario this way is the owner's to say. If it is not, that is work of
    its own, and one finding should have one owner.
+9. **Two rules of the engines that SC1's bound brings into `gem_pegmatite`'s default view, and what
+   that scenario's script means by its Albitization.** Three questions, and nothing is proposed for
+   them here. The first bears on SC1's bump (decisions 1 and 6).
+
+   *The feldspar engine's albite.* The engine takes its sodium side at each call that proposes
+   growth while the crystal's fluid holds less K than Na, and each zone it stores debits potassium
+   (`js/59-engines-silicate.ts:224`, `:251`; `js/19-mineral-stoichiometry.ts:160`). The comment over
+   the supersaturation has the species as K-feldspar alone since v17: "albite has its own
+   supersaturation_albite engine — Na fluids should route there, not double-fire here"
+   (`js/39-supersat-silicate.ts:603` to `:605`). The fork in the engine is older than that comment
+   (`f65eee27` and `156bc7d4`, by `git log -S`). As shipped, 18 crystals of the engine end named
+   albite at the form's defaults and the three seeds (§4, SC1), and they are not one case. For the
+   twelve of `ouro_preto` and `bisbee` every call of the engine finds less K than Na, in broths
+   authored that way, at K 40 and Na 60 and at K 80 and Na 120, and each scenario lists feldspar and
+   albite as two species (`data/scenarios.json5:2360`, `:2361`, `:2399`, `:2400`; `:1599`, `:1625`,
+   `:1723`, `:1724`). The six of `shigar_pegmatite` grow in a broth authored at K 80 and Na 40 and
+   are first named albite at step 11 to 25, three of them before the Cleavelandite event of step 22,
+   whose text has albite that "sheets across the earlier feldspar" (`:2214`, `:2215`, `:2251`;
+   `js/70w-shigar.ts:67`).
+
+   The fork writes more than a name. On its sodium side the engine also writes an albite's habit and
+   forms, tabular, or platy above 60 ppm of Na under 400 °C, and further down it picks the zone's
+   note by the polymorph (`js/59-engines-silicate.ts:255` to `:259`, `:304` to `:314`). So a no can
+   be made in more than one way, and the twenty-eighth review round ran two (not committed; run
+   again here, the same but for the seconds they print). With the name alone replaced by the
+   K-feldspar of the temperature, no run ends otherwise in a size, a flag or a host: not the nine
+   shipped runs of the three scenarios, and not the three of `gem_pegmatite` under SC1's bound at 7.
+   With the engine taking its K-feldspar side at every call, the 18 are named microcline, orthoclase
+   or adularia, and amazonite in `bisbee`, with that side's habit, and six of the nine shipped runs
+   end otherwise: the three of `shigar_pegmatite`, whose pocket ends 74.8 to 81.1 % full where it
+   ends 90.4 to 92.5 %, and the three of `bisbee`, where the largest crystal of four to seven
+   species moves by 2 µm at the most. Under SC1's bound at 7 the same change names the 22 feldspars
+   at eleven seeds microcline, ends six of the eleven runs otherwise, five of them with one feldspar
+   at 12.0 to 13.0 mm where the bound alone has it at 23.1 to 24.3, and leaves the pocket 25.8 to
+   31.3 % full at step 230 where the bound alone leaves it 36.0 to 42.1 %. So a no made in the
+   engine changes what the baseline holds for `shigar_pegmatite` and `bisbee`, and the numbers this
+   document gives for SC1's bound, with the baseline that bump would commit: at seed 42 the probe's
+   summary, which has the baseline's fields, differs for five species, for four and for eight. A
+   third way, to send a sodic fluid to the albite engine as the comment has it, was not run. In the
+   rest of the fleet the second way was run in three scenarios at seed 42, where no call of the
+   engine finds K under Na and nothing moves, and the first way in none.
+
+   *The wall's dose on quartz.* The comment over the rule reads: "Dose accrues with residence (every
+   step the crystal sits in the host), scaled by available Al; clamped at 0.7 so background dose
+   tips quartz to morion but never to metamict" (`js/59-engines-silicate.ts:25` to `:27`). The
+   commit that wrote it (`2d1abc1e`, SIM 206) calls it a fleet-wide change by which
+   "pegmatite-hosted quartz now develops smoky colour", and "geologically correct"; Shigar's notes
+   count on it ("Smoky quartz is free with composition 'pegmatite'"), a test of that scenario holds
+   a dose on its quartz, and this scenario's notes give "smoky quartz pockets" as what its locality
+   is known for (`data/scenarios.json5:2186`, `:2046`; `tests-js/shigar-pegmatite.test.ts:115`). So
+   the dose is meant, and its cap. Two things about it are open.
+
+   One is when it accrues. The comment has every step the crystal sits in the host. Today a crystal
+   takes what its engine writes only with a zone that is accepted (§3.4), so a quartz in a pocket
+   that has filled sits in its host and takes no more, which is how the shipped pocket's quartz ends
+   at a damage of 0.03 to 0.07 and is shown as rock crystal or milky quartz (§4, SC1). The commit
+   that staged an engine's writes is of 2026-08-06, where the comment is of 2026-06-20 (`46f755d9`,
+   by `git log -S`), and its note lists what a rejected candidate may no longer leak, "habit, trace,
+   film, or interlocking state" (`js/15-version.ts:12336` to `:12338`): the dose is not named. By
+   the comment, then, the bounded pocket's quartz does what the rule says and the plugged pocket's
+   does not, and for this one field decision 7's question about what a full pocket drops has an
+   answer in the source. What this pocket's quartz was named between the two commits was not run.
+
+   The other is where it ends. At 0.0072 a zone, its dose in a pegmatite wall while the fluid holds
+   12 ppm of Al or more, the rule takes a quartz to the cap with its 98th zone. In this pocket the
+   way there passes through amethyst, the game's name for a quartz with iron at a damage above 0.1:
+   under the bound each of the nine quartz at the three seeds is named amethyst for 28 steps, from
+   its 14th zone to its 41st, then smoky quartz, and reads morion in the cavity view from its 84th
+   (`js/12-mineral-art.ts:280`, `:281`; the twenty-eighth round's run, not committed; run again
+   here, the same but for the seconds it prints). The shipped game shows the same course in this
+   scenario's cave setting, and it names eight of Shigar's nine quartz amethyst for 5 to 27 steps.
+   Whether near black is the end meant for every pegmatite quartz that lives so long, and whether a
+   wall that is `pegmatite` only as a stand-in should dose, are the owner's to say. Of the nine
+   scenarios whose wall has that composition, the data's notes call it an inert silicate proxy in
+   four, a hornfels and two granites among them (`data/scenarios.json5:952`, `:2187`, `:2918`,
+   `:3136`). `ouro_preto` has no such note: it is described as a vein in phyllite and quartzite, its
+   wall is `pegmatite` at a reactivity of 0, its last event has "milky quartz lining the walls", and
+   two of its quartz read morion at seed 42 and two at seed 1 (`:2357`, `:2410`, `:2412`;
+   `js/70e-pegmatite-gem.ts:56`; §4, SC1).
+
+   *The Albitization.* This scenario's script calls its wall-zone feldspar microcline
+   (`data/scenarios.json5:2156`; `js/70e-pegmatite-gem.ts:63`), where the game names the two
+   sanidine as shipped and albite under the bound, and it describes the event as "K-feldspar ->
+   albite replacement cascade", with an event text in which microcline dissolves and albite
+   precipitates in its place (`:2158`; `js/70e-pegmatite-gem.ts:78`). Whether two K-feldspars that
+   grow on under the name albite are what that means is the owner's to say. With the engine on its
+   K-feldspar side at every call the two end named microcline under the bound (above; the script was
+   read, not run).
 
 ## 7. Limits
 
@@ -4249,13 +4274,22 @@ without a control (§1 lists them) stays labelled as one.
   (three review rounds' runs and a scratch run, not committed). The twenty-seventh round read
   the name of every feldspar and quartz of the fleet as shipped, at the form's defaults and
   the three seeds, and what the zones of the feldspars named albite book (not committed); it
-  read them in no other cavity, mode or seed. The renderer, the zone bars and the forms drawn
-  were not run. The four readers of the note were run in both uraninite scenarios at all
-  three seeds: three on each feldspar, and the step log's lines for feldspar zones. They were
-  found by two searches, the second for reads of a zone's `note`. Five places that print a
-  zone's note were read and not run. The rest of what a run narrates was not compared, no
-  other zone note was followed, and a reader both searches missed is not covered. All of it
-  but that Zen run is a scenario's Simulation-mode run.
+  read them in no other cavity, mode or seed. The twenty-eighth round ran the feldspar engine
+  with its K-feldspar side at every call, and with its name alone replaced, in
+  `shigar_pegmatite`, `ouro_preto` and `bisbee` as shipped and in `gem_pegmatite` under the
+  clamp at 7, at the three seeds, and the first of the two at eight more seeds there, stepped
+  on to step 420, in that scenario's cave setting as shipped and in three other scenarios at
+  seed 42; and it read the name of each quartz and feldspar at the end of each step, at the
+  three seeds, in `gem_pegmatite` under the clamp and in its cave setting and in
+  `shigar_pegmatite` and `ouro_preto` as shipped (not committed). It ran no third way of
+  answering decision 9's first question, and neither way in any other scenario, cavity or
+  mode. The renderer, the zone bars and the forms drawn were not run. The four readers of the
+  note were run in both uraninite scenarios at all three seeds: three on each feldspar, and
+  the step log's lines for feldspar zones. They were found by two searches, the second for
+  reads of a zone's `note`. Five places that print a zone's note were read and not run. The
+  rest of what a run narrates was not compared, no other zone note was followed, and a reader
+  both searches missed is not covered. All of it but that Zen run is a scenario's
+  Simulation-mode run.
 - **The mutation tool judges one control per mutant.** It runs a mutant on the scenarios its
   control needs and reads that control. It does not report what else the mutant breaks, and a
   control that fails for another reason than its label would still count as caught. Nineteen
@@ -4468,7 +4502,7 @@ The twelve steps of `npm run ci` that precede the tests pass on this tree, and s
 audit:evidence`. They read the tree as it is and say nothing about the changes proposed here; §4
 says what each change would do to three of them. **The full suite** (`npm run ci` with its tests,
 two hours and more on this machine) is not part of this commit's evidence, and it has not been run
-on this tip. It was run twice seven commits back, on `4500240f`, and both runs stopped at batch 153
+on this tip. It was run twice eight commits back, on `4500240f`, and both runs stopped at batch 153
 of 303 on one wall-clock budget: a rebuild that `tests-js/marching-cubes-performance.test.ts` allows
 150 ms (`:38`, `:278`) took 151.9 and 169.8 ms, where the four green runs had 89 to 125 ms. Run
 alone five times between the two, that file passed three times and failed twice, on that one tree,
@@ -4476,24 +4510,24 @@ and that commit changed three documents. On it the 150 files after that batch ha
 the suite's stamp, which is not in the tree, is red. Pull request 40 (`e6b10f12`), which main has
 not taken, has that file judge each of its wall-clock budgets on the best of up to eight fresh
 readings, the budget that failed here among them; this branch does not hold it. The suite's last
-full pass is nine commits back, on `f422564f`: 303 test files in 303 batches, one uninterrupted pass
+full pass is ten commits back, on `f422564f`: 303 test files in 303 batches, one uninterrupted pass
 under `node tools/cold-ci.mjs`, in 9,683 s. It passed the same way on `346dd818`, in 7,585 s, on
 `db5dd3df`, in 9,501 s, and on `c08c9d47`, in 7,955 s. Other work shared the machine during each of
 those four runs but the one on `346dd818`. All six are local results, and a comment on the pull
 request gives each in full. The repository's hosted workflow, which runs a part of the suite on each
 push to the pull request, is no part of this evidence; its runs are on the pull request's page. This
-commit and the eight before it, `207dc2da`, `4500240f`, `56d9f479`, `aca59ede`, `0dd41cb0`,
-`c3fbb548`, `91047d2b` and `a7f27257`, change files under `proposals/` only, as did the two that
-followed `346dd818`, the last of them `f422564f`, and the eight that followed `db5dd3df`, the last
-of them `346dd818`. The suite is to be run again on the final tip of the branch, and its verdict
-recorded in another comment there. The repository's chip selector (`tools/test-chip-check.mjs`) has
-none of this change's paths in its authored map, so it offers no bounded test set for it; its own
-answer for such a change is a full check. Nothing under `js/`, `data/` or `tests-js/` is changed,
-and no test was added. No test names the four documents, the five scripts or the evidence folder of
-this change, by a search of `tests-js/`; one test lists the tree's files by name and opens none of
-them (`tests-js/test-workflow.test.ts:113`). The suite itself reads every file of the tree, but for
-folders of seven names and its own stamp, to fingerprint the tree it ran on
-(`tools/test-workflow.mjs:67`, `:119`), so these files are in that fingerprint.
+commit and the nine before it, `207dc2da`, `4500240f`, `56d9f479`, `aca59ede`, `0dd41cb0`,
+`c3fbb548`, `91047d2b`, `a7f27257` and `38473b7a`, change files under `proposals/` only, as did the
+two that followed `346dd818`, the last of them `f422564f`, and the eight that followed `db5dd3df`,
+the last of them `346dd818`. The suite is to be run again on the final tip of the branch, and its
+verdict recorded in another comment there. The repository's chip selector
+(`tools/test-chip-check.mjs`) has none of this change's paths in its authored map, so it offers no
+bounded test set for it; its own answer for such a change is a full check. Nothing under `js/`,
+`data/` or `tests-js/` is changed, and no test was added. No test names the four documents, the five
+scripts or the evidence folder of this change, by a search of `tests-js/`; one test lists the tree's
+files by name and opens none of them (`tests-js/test-workflow.test.ts:113`). The suite itself reads
+every file of the tree, but for folders of seven names and its own stamp, to fingerprint the tree it
+ran on (`tools/test-workflow.mjs:67`, `:119`), so these files are in that fingerprint.
 
 ## 9. Corrections to earlier versions
 
