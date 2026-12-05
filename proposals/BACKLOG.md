@@ -53,9 +53,10 @@ Living list of open work items, captured from session conversations so context s
 > one cavity setting where this pocket stays open, and in other scenarios at their defaults: both
 > are rules of the engines (a feldspar named albite while its zones debit K, in `shigar_pegmatite`,
 > `ouro_preto` and `bisbee`; a quartz dosed to morion, in `ouro_preto`). Decision 9 puts three
-> questions about them, and a no to the first, made in the engine, changes what the baseline holds
-> for `shigar_pegmatite` and `bisbee` and what SC1's bump would commit (review rounds' runs, not
-> committed). ITS VALUE IS
+> questions about them. A no to the first, made in the engine, changes what the baseline holds
+> for `shigar_pegmatite` and `bisbee` and what SC1's bump would commit, by way of the
+> feldspar's habit, and leaves that bump's three acceptance lines met at 7 (review rounds'
+> runs, not committed). ITS VALUE IS
 > A CHOICE IN A RANGE: the bump's acceptance lines are met by every whole value from 5 to 9 and pick
 > none (5: feldspar 17 mm, 37–38 steps to spare; 9: feldspar 31 mm, 3–5
 > steps; the gems are the same throughout). That range is in the scenario's own cavity. At

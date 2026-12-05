@@ -263,14 +263,17 @@ single execution ledger for the science-first AAA completion branch.
   - [ ] Rule on two rules of the engines that SC1's bound brings into view, and on
     `gem_pegmatite`'s Albitization (the doc's §6, decision 9). The feldspar engine names a
     crystal albite, with an albite's habit, while its zones debit potassium: 18 crystals of
-    `shigar_pegmatite`, `ouro_preto` and `bisbee` as shipped. A no made in the engine changes
-    what the baseline holds for `shigar_pegmatite` and `bisbee` and what SC1's bump would
-    commit, so it comes before that bump; a no made as a rename moves no run. The wall's dose
-    on quartz is meant, by its comment, its commit and Shigar's texts; open are when it
-    accrues, since a quartz in a full pocket takes none, and where it ends: at the cap, near
-    black, by way of a stretch the game names amethyst in this pocket, and in walls that are
-    `pegmatite` only as a stand-in as well (`ouro_preto`). No change is proposed (review rounds'
-    runs, not committed).
+    `shigar_pegmatite`, `ouro_preto` and `bisbee` at the three seeds as shipped, and the six of
+    `tormiq_alpine_cleft` up to step 139. A no made in the engine acts through the habit,
+    which sets the volume a zone books: it changes what the baseline holds for
+    `shigar_pegmatite` and `bisbee` and what SC1's bump would commit, so decision 6 proposes it
+    before the bump, and it leaves that bump's three acceptance lines met at 7, so the order is
+    not forced; a no made as a rename moves no run. The wall's dose on quartz is meant, by its
+    comment, its commit and two tests, for granite and pegmatite hosts; open are when it
+    accrues, since a quartz keeps a dose only with a zone it stores, where it ends (at the cap,
+    near black, by way of a stretch the simulator names amethyst in this pocket), and whether a
+    `pegmatite` wall in another rock should dose (`ouro_preto`). No change is proposed (review
+    rounds' runs, not committed).
 
 ## P2 — scenario and content science
 

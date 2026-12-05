@@ -3,9 +3,10 @@
 This file is §9 of `REVIEW-SIMULATION-SIDE-2026-11-09.md`, which stands beside it. It was moved out
 of that document whole after the twenty-seventh review round, and the block for that round says what
 was changed in it then. Its blocks cite places that the document no longer has: §0's history of the
-rounds and §1's list of kinds, cut after that round, and what §5's traps said of earlier versions,
-cut after the twenty-eighth. "This document" below is that review, and a section number (§0 to §8)
-is one of its sections.
+rounds, §1's list of kinds and §3.4's count of the quartz engine's calls, cut after that round; what
+§5's traps said of earlier versions, cut after the twenty-eighth; and the three questions that the
+twenty-seventh block puts in decision 1, which are decision 9's since the twenty-eighth. "This
+document" below is that review, and a section number (§0 to §8) is one of its sections.
 
 Each version of this document has been reviewed, and each review found statements that were
 wrong. They are listed here in full, oldest first, so that a reader of an earlier version can see
@@ -1643,20 +1644,21 @@ to a file of its own. It compared the commit with the one before it, read the so
 lines cited and the commits behind three of them, the pull request's text, its comments
 and its hosted runs, ran two of the twenty-seventh round's scripts again, and made
 probes of its own. It found nothing that had to be fixed, eight things that should be,
-and some smaller things. The corrections below were made after that round, and no round
-has reviewed them.
+and some smaller things. The corrections below were made after that round, in commit
+`44f4f283`, which the twenty-ninth round then reviewed (the next block).
 
 - Decision 1 quoted the comment over the quartz's dose by its last clause, "so
   background dose tips quartz to morion but never to metamict", and asked whether a
-  pegmatite wall is meant to take a quartz to the cap. The comment's first clause has
-  the dose accrue at "every step the crystal sits in the host"; the commit that wrote it
-  (`2d1abc1e`, found by `git log -S`) calls smoky colour in pegmatite-hosted quartz
-  geologically correct; Shigar's texts and a test of that scenario rely on the dose, and
-  this scenario's notes name smoky quartz pockets; and the commit that staged an
-  engine's writes is a later one (`46f755d9`). So the dose is meant, and what is open is
-  narrower: when it accrues, and where it ends. The question is put that way in a
-  decision of its own, decision 9, with the comment whole, and decision 7 points there
-  for the one field of a full pocket's drops that the source speaks for.
+  pegmatite wall is meant to take a quartz to the cap. The first clause of the same
+  sentence has the dose accrue at "every step the crystal sits in the host"; the commit
+  that wrote it (`2d1abc1e`, found by `git log -S`) calls smoky colour in
+  pegmatite-hosted quartz geologically correct; Shigar's texts and a test of that
+  scenario rely on the dose, and this scenario's notes name smoky quartz pockets; and
+  the commit that staged an engine's writes is a later one (`46f755d9`). So the dose is
+  meant, and what is open is narrower: when it accrues, and where it ends. The question
+  is put that way in a decision of its own, decision 9, with that sentence from its
+  start, and decision 7 points there for the one field of a full pocket's drops that the
+  source speaks for.
 - Decision 1 said of its first question that "an answer of no reaches those 18 crystals
   as well", and nothing of what a no costs. The fork that names a feldspar also writes
   its habit and forms and picks the zone's note. The round ran two ways of making a no
@@ -1704,8 +1706,8 @@ has reviewed them.
   gone; on the pull request the line that splits Zen's text is `:442`; and §7 says what
   the round ran, and §8's counts are one commit further on.
 - Cut: from §5, trap 22's account of versions seven to twenty, which this section holds,
-  with its rules kept; and the sentences of traps 11, 13, 17, 19 and 23 that told what
-  an earlier version had done.
+  with five of its rules kept; and the sentences of traps 11, 13, 17, 19 and 23 that
+  told what an earlier version had done.
 - Not taken up: the round's other cuts, in §3.4's sixth and seventh notes and of
   decision 1's names under the other courses; a third way of answering decision 9's
   first question, by sending a sodic fluid to the albite engine; either change to the
@@ -1715,3 +1717,134 @@ has reviewed them.
   SC1's bump and in decision 6's place for pull request 50; a committed probe for any of
   this; the twenty-seventh round's note that the listing heads the four crystals named
   albite "FELDSPAR" and "ALBITE"; and anything on main.
+
+**Corrections to the twenty-ninth version** (commit `44f4f283`). Its twenty-ninth review
+round was limited to that commit, which changed text alone. It compared the commit with
+the one before it, read the source lines cited and commits behind them, the pull
+request's text and its hosted runs, ran the author's comparison of the twenty-eighth
+round's outputs again, and made probes of its own, among them the first search of the
+whole fleet for calls of the feldspar engine's sodium side. It found nothing that had to
+be fixed, nine things that should be, and some smaller things. The corrections below
+were made after that round, and no round has reviewed them.
+
+- Decision 9 said "The comment over the rule reads:" and gave one sentence of the
+  comment, the last of its four, less its closing parenthesis. The block above called
+  that "with the comment whole", and the sentence's first clause "The comment's first
+  clause". The decision then asked whether "a wall that is `pegmatite` only as a
+  stand-in should dose" and counted four entries whose notes call the composition a
+  proxy, "a hornfels and two granites among them". The comment's other sentences name
+  the host, "granite / pegmatite", and have the Grimsel morion as granite-hosted; the
+  rule came in with the Grimsel scenario, and a test holds a dose on that scenario's
+  quartz (`tests-js/grimsel-alpine-cleft.test.ts:102`). Each of the four notes gives the
+  wall's inertness to the fluid as its reason, and one is Shigar's, another of whose
+  notes the same paragraph cited as counting on the dose. By the comment the question is
+  open for two walls: `chiastolite_hornfels`, which grows no quartz at the three seeds,
+  and `ouro_preto`, whose wall was given the composition on 2026-08-06, after the rule,
+  by a commit that gave it to three other walls as well (that count by a reading of `git
+  show` made here). Decision 9 now cites the comment at `:18` to `:28`, quotes its last
+  sentence entire and what its first and third say of the host, and puts the question as
+  `ouro_preto`'s; §4 has the nine walls in an item of its own. The two phrases of the
+  block above are corrected there.
+- Decision 9 said that a no made in the engine changes "the numbers this document gives
+  for SC1's bound, with the baseline that bump would commit", and not which way; and §7
+  listed two of the twenty-eighth round's runs whose results stood nowhere, the run
+  stepped on to step 420 and the cave run. The round read each clause of the first three
+  acceptance lines under such a no (not committed; run again here, the same but for the
+  seconds it prints). At 7 they are met at each of the eleven seeds, the pocket passes
+  0.7 six or seven steps later than under the clamp alone, and at the three seeds the
+  first line is met up to 11, where the clamp alone is refused at 10. §4 says so in a
+  new item and under the range, with the cave run's fill, and decision 9, decision 1,
+  §0, the report line, the banner and the ledger say that the three lines are met at 7
+  under either answer.
+- Decision 9 gave the lower fill under such a no, and the six of eleven runs that end
+  otherwise, without a cause, and counted `ouro_preto`'s three runs as unmoved when
+  their fill nearly halves. The round isolated one: what such a no moves in a size, a
+  flag, a host or the fill, it moves through the habit, which sets the volume a zone
+  books. With the sodium side's habit put back no pair differs in 23 runs. The fill
+  falls in 20 of the 23, those that do not part among them, because a prism books less
+  than a tabular or platy crystal of its length, and in `bisbee`'s three it moves by
+  less than a thousandth of a point; under the clamp the six runs part through the
+  geometric selection pass, which can bury a feldspar that is booked as a prism; and
+  Shigar's emptier pocket ends with a larger albite. Which reader of the habit parts the
+  runs of `shigar_pegmatite` and `bisbee` the round did not separate, and the text says
+  so. §4 has all of it in new items, and decision 9 a paragraph.
+- Decision 9 put "when it accrues" as the full pocket's matter, "so a quartz in a pocket
+  that has filled sits in its host and takes no more", and the ledger had "since a
+  quartz in a full pocket takes none". Open pockets lose the dose too, by two routes: a
+  call that returns no zone, which §3.4 had, and a quartz that is not active, whose
+  engine is not called, which it had not. By the round's count 15 of `ouro_preto`'s 19
+  quartz lose 322 doses the first way and twelve have 1,125 steps of the second, and the
+  first changes two names. §3.4 names the second route, §4 has the counts in a new item,
+  decision 9 puts the three ways, and the ledger has that a quartz keeps a dose only
+  with a zone it stores.
+- Decision 9 said "The shipped game shows the same course in this scenario's cave
+  setting". The course is the simulator's state, which a probe read at the end of each
+  step. What a mode shows a player during a run was not looked at, as the block above
+  says in its last entry, and by the round's reading of the code Simulation mode's
+  inventory names a row from the finished crystal. Decision 9 now calls it the
+  simulator's state and says what was not looked at, and §4 has the stretch as what "the
+  simulator names", with the round's reading beside it.
+- Decision 9 said of the 18 crystals "they are not one case" and gave two cases, and
+  said "In the rest of the fleet the second way was run in three scenarios at seed 42,
+  where no call of the engine finds K under Na and nothing moves". In those three the
+  change cannot act, so the sentence reported no test of the fleet. The round searched
+  it: a call finds less K than Na in six scenarios, among them `tormiq_alpine_cleft`,
+  whose feldspars are named albite up to step 139 and end named orthoclase, a case the
+  text did not have. By that search the two baseline entries the text named are the only
+  ones that a no made in the engine changes, at the form's defaults and the three seeds.
+  §4 and decision 9 say so, and the sentence on the rest of the fleet is gone.
+- Decision 9 did not say what a rename leaves on show, a K-feldspar's name and card
+  colour over an albite's habit, forms and zone notes, nor what the script says after
+  its Albitization: at step 190 it has microcline in the pocket walls breaking down to
+  kaolinite and albite surviving beside it, and the scenario expects feldspar and albite
+  as two species. Both are in it now.
+- The block above said that trap 22's account of versions seven to twenty was cut "with
+  its rules kept". Five of its rules were kept. Thirteen went with the account, by the
+  round's search of both files for the words of each. They are back in trap 22, as rules
+  without their history, and the phrase is corrected in the block above.
+- The pull request's description was written before the hosted run on that tip had
+  ended. That run is red: it stopped at the workflow's step 17, a probe of detached
+  Chrome processes, with exit code 127 after 38 s and no line from the command; the step
+  after it, which preserves the probe's evidence, ran, and steps 19 to 32 were skipped,
+  the eleven audits among them. Its cause is not known. Of the 38 runs on the branch 35
+  are green, and of the seven made since main moved, six. The description says so now.
+- Smaller: §7 called the change in the engine "the first of the two" where decision 9
+  had it as the second way; "differs for five species, for four and for eight" did not
+  say that the three are `shigar_pegmatite`, `bisbee` and `gem_pegmatite` under the
+  bound, and §4 now gives the counts with their scenarios; §0's "Two things met on the
+  way" reads "Two of the things"; the nine quartz and six feldspars of §4 are counted in
+  each of the three settings, and the sentence says "in each"; the amethyst rule was
+  given as "short of smoky quartz's 0.3" and with no threshold for its iron, and is
+  given as the code has it; "names its crystal albite at each call" was true of the
+  engine's write, and the text says that a crystal takes the name with a zone it stores;
+  in a Zen run under the bound "the feldspar engine writes no albite" was read from the
+  names at the end, and the sentence now says what was read; the ledger's "18 crystals"
+  are at the three seeds; the ledger's "so it comes before that bump" stated as a
+  consequence what decision 6 proposes, and both now say that the order is not forced;
+  the note on what a rejected candidate may leak stands under a header dated the day
+  before its commit, and §4 says so; §1's list names decision 6's place for a change to
+  the feldspar engine; this file's head names two more places that are gone; trap 17 has
+  the reason for its title back; where SC4's acceptance cites trap 22 for a seal at step
+  304 to 306 it cites §4 as well, the trap having 305 or 306 from another run; and §8's
+  counts are one commit further on.
+- Cut: from decision 9, the authored K and Na of `ouro_preto`, `bisbee` and
+  `shigar_pegmatite` with their line cites, the steps at which Shigar's feldspars are
+  first named albite, and the sentence that each of the first two lists feldspar and
+  albite as two species, which cited entries of `deterministic_species`; the cites for
+  the habit, forms and note that the sodium side writes; the words of the commit that
+  wrote the dose and of Shigar's and this scenario's notes; and what the Albitization's
+  event text says, with its two cites. Moved to §4: the numbers behind each sentence,
+  the zones of the amethyst stretch and of morion, Shigar's amethyst, what was read of
+  Simulation mode's inventory, and the commit that staged an engine's writes, with what
+  was not run between it and the rule's.
+- Not taken up: a decision 9 of a third its length, which the round thought enough for
+  its three questions (it is 74 lines where it was 88); the round's other cuts, in
+  §3.4's sixth note and in the tellings of the two rules outside §4 and decision 9; a
+  third way of answering decision 9's first question; such a no at the clamp's 3 and 4,
+  at the ten shape seeds, in the form's other cavities and in Zen, and the audits and
+  census controls under it; the fleet search at other seeds or in other cavities; which
+  reader of the habit parts the runs of `shigar_pegmatite` and `bisbee`; anything in a
+  browser, the cavity view's colour during playback and a scenario opened in Creative
+  mode among it; by which wall a Zen run doses its quartz; what an answer to decision
+  9's second question would change in SC1's bump; a committed probe for any of this; the
+  cause of the red hosted run; and anything on main.
