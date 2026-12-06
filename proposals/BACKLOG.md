@@ -49,13 +49,14 @@ Living list of open work items, captured from session conversations so context s
 > appear at all three locality-gate seeds, so the bump must also PROMOTE TOPAZ out of the
 > aspirational tier and rewrite its rationale by hand (the gate does not check that sentence). Under
 > it the game also names the pocket's quartz smoky quartz, gives it morion as its base colour in the
-> cavity view, and names its two feldspars albite, not sanidine; it shows all of that today in the
-> one cavity setting where this pocket stays open, and in other scenarios at their defaults: both
-> are rules of the engines (a feldspar named albite while its zones debit K, in `shigar_pegmatite`,
-> `ouro_preto` and `bisbee`; a quartz dosed to morion, in `ouro_preto`). Decision 9 puts three
-> questions about them. A no to the first, made in the engine, changes what the baseline holds
-> for `shigar_pegmatite` and `bisbee` and what SC1's bump would commit, by way of the
-> feldspar's habit, and leaves that bump's three acceptance lines met at 7 (review rounds'
+> cavity view, and names its two feldspars albite, not sanidine; the simulator does all of that
+> today in the one cavity setting where this pocket stays open, and in other scenarios at their
+> defaults: both are rules of the engines (a feldspar named albite while its zones debit K, in
+> `shigar_pegmatite`, `ouro_preto` and `bisbee`; a quartz dosed to morion, in `ouro_preto`).
+> Decision 9 puts three questions about them. A no to the first, made in the engine, changes what
+> the baseline holds for `shigar_pegmatite` and `bisbee`, so it is a commit of its own, and what
+> SC1's bump would commit, by way of the feldspar's habit; it leaves the first three of that bump's
+> acceptance lines met at 7, at the eleven seeds run (review rounds'
 > runs, not committed). ITS VALUE IS
 > A CHOICE IN A RANGE: the bump's acceptance lines are met by every whole value from 5 to 9 and pick
 > none (5: feldspar 17 mm, 37–38 steps to spare; 9: feldspar 31 mm, 3–5

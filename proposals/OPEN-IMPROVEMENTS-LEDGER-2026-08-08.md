@@ -114,10 +114,10 @@ single execution ledger for the science-first AAA completion branch.
     appear at all three locality-gate seeds, so the same bump has to move topaz out of that
     scenario's aspirational tier, which is a ruling, and rewrite its rationale by hand. Under it the
     game also names the pocket's quartz smoky quartz, gives it morion as its base colour in the
-    cavity view, and names its two feldspars albite, not sanidine; it shows all of that today in the
-    one cavity setting where this pocket stays open, and in other scenarios at their defaults: both
-    are rules of the engines, and decision 9 puts three questions about them, the first of which
-    bears on this bump (review rounds' runs, not
+    cavity view, and names its two feldspars albite, not sanidine; the simulator does all of that
+    today in the one cavity setting where this pocket stays open, and in other scenarios at their
+    defaults: both are rules of the engines, and decision 9 puts three questions about them, the
+    first of which bears on this bump (review rounds' runs, not
     committed). It is a bound on a rate and buys steps, not an end: where Simulation mode, Quick
     Play and Creative mode start the scenario it keeps the pocket under 0.7 full for the scenario's
     own 230 steps and 27–29 more; a run that goes on seals at step 304–306, on quartz, and
@@ -266,13 +266,16 @@ single execution ledger for the science-first AAA completion branch.
     `shigar_pegmatite`, `ouro_preto` and `bisbee` at the three seeds as shipped, and the six of
     `tormiq_alpine_cleft` up to step 139. A no made in the engine acts through the habit,
     which sets the volume a zone books: it changes what the baseline holds for
-    `shigar_pegmatite` and `bisbee` and what SC1's bump would commit, so decision 6 proposes it
-    before the bump, and it leaves that bump's three acceptance lines met at 7, so the order is
-    not forced; a no made as a rename moves no run. The wall's dose on quartz is meant, by its
-    comment, its commit and two tests, for granite and pegmatite hosts; open are when it
+    `shigar_pegmatite` and `bisbee`, so it is a commit of its own, and what SC1's bump would
+    commit. Decision 6 proposes it before the bump, and the order is not forced: it leaves the
+    first three of that bump's acceptance lines met at 7, at the eleven seeds run, and each
+    order has a cost, a second move of `gem_pegmatite`'s baseline or previews of the bound to
+    make again. A no made as a rename moves no run made. The wall's dose on quartz is meant, by
+    its comment, its commit and two tests, for granite and pegmatite hosts; open are when it
     accrues, since a quartz keeps a dose only with a zone it stores, where it ends (at the cap,
     near black, by way of a stretch the simulator names amethyst in this pocket), and whether a
-    `pegmatite` wall in another rock should dose (`ouro_preto`). No change is proposed (review
+    `pegmatite` wall in another rock should dose (`ouro_preto`, which declares no `gamma_host`,
+    the source's way in for a host its table does not name). No change is proposed (review
     rounds' runs, not committed).
 
 ## P2 — scenario and content science
