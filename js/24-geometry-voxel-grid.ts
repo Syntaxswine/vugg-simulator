@@ -416,12 +416,8 @@ class CavityVoxelGrid {
     if (!(rate > 0)) return;
     if (!fieldNames || !fieldNames.length) return;
     const authority = _cavityVoxelGridAuthorityInternal(this);
-    const R = authority.ringCount;
-    const N = authority.cellsPerRing;
+    const count = fluidDiffusionSubsteps(rate, 6);
     const D = authority.depthCount;
-    const total = authority.voxelCount;
-    const voxels = authority.voxels;
-    const F = fieldNames.length;
 
     // Asymmetric stepping (see _DIFFUSE_DEEP_EVERY). dHi is the deepest
     // slab processed THIS step: on a "deep" step we run the whole column
@@ -434,6 +430,21 @@ class CavityVoxelGrid {
     if (this._diffStep == null) this._diffStep = 0;
     const deep = (this._diffStep++ % _DIFFUSE_DEEP_EVERY) === 0;
     const dHi = deep ? (D - 1) : Math.min(1, D - 1);
+    // Substeps exchange flux on the same edges. Advance the depth clock
+    // only once per geological step, and resnapshot each intermediate state.
+    for (let pass = 0; pass < count; pass++) {
+      this._diffuseVoxelPass(rate / count, fieldNames, dHi);
+    }
+  }
+
+  _diffuseVoxelPass(rate: number, fieldNames: string[], dHi: number): void {
+    const authority = _cavityVoxelGridAuthorityInternal(this);
+    const R = authority.ringCount;
+    const N = authority.cellsPerRing;
+    const D = authority.depthCount;
+    const total = authority.voxelCount;
+    const voxels = authority.voxels;
+    const F = fieldNames.length;
 
     // Snapshot buffer — pre-allocated and reused across calls to avoid
     // GC pressure (3 MB allocation per step would cripple perf

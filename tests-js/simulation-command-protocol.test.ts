@@ -8,6 +8,7 @@ declare const makeSimulationResumeCommand: () => any;
 declare const makeSimulationCavitySurfaceProviderCommand: (kind: any, opts?: any) => any;
 declare const startSimulationCommandRuntime: (command: any) => any;
 declare const applySimulationCommand: (runtime: any, command: any) => any;
+declare const _advanceSimulationForCheckpoint: (runtime: any, command: any) => any;
 declare const createSimulationCheckpoint: (runtime: any) => any;
 declare const restoreSimulationCommandRuntime: (checkpoint: any) => any;
 declare const persistSimulationCheckpoint: (checkpoint: any, storage?: any) => any;
@@ -68,6 +69,29 @@ describe('immutable simulation command/checkpoint protocol', () => {
     applySimulationCommand(recoveredCancelled, makeSimulationResumeCommand());
     applySimulationCommand(recoveredCancelled, makeSimulationAdvanceCommand(10));
     expect(simulationStateFingerprint(recoveredCancelled)).toBe(simulationStateFingerprint(direct));
+  });
+
+  it('advances without projecting the grid until checkpoint and detects same-step edits', () => {
+    const start = makeSimulationStartCommand('tutorial_first_crystal', 42);
+    const command = makeSimulationAdvanceCommand(1);
+    const direct = startSimulationCommandRuntime(start);
+    const expected = applySimulationCommand(direct, command);
+    const runtime = startSimulationCommandRuntime(start);
+    expect(() => _advanceSimulationForCheckpoint(runtime, { ...command, steps: 2 }))
+      .toThrow('integrity mismatch');
+    expect(() => _advanceSimulationForCheckpoint(runtime, makeSimulationResumeCommand()))
+      .toThrow('expected advance');
+    const result = _advanceSimulationForCheckpoint(runtime, command);
+    expect(result).not.toHaveProperty('fingerprint');
+    expect({ ...result, fingerprint: expected.fingerprint }).toEqual(expected);
+    const checkpoint = createSimulationCheckpoint(runtime);
+    expect(checkpoint.stateFingerprint).toBe(expected.fingerprint);
+    expect(checkpoint).toEqual(createSimulationCheckpoint(direct));
+    runtime.sim.fluidAtVoxel(2, 4, 3).Ca += 1;
+    const changed = createSimulationCheckpoint(runtime);
+    expect(changed.stateFingerprint).not.toBe(checkpoint.stateFingerprint);
+    expect(() => restoreSimulationCommandRuntime(changed)).toThrow('deterministic replay mismatch');
+    expect(createSimulationCheckpoint(restoreSimulationCommandRuntime(checkpoint))).toEqual(checkpoint);
   });
 
   it('rejects command/checkpoint tampering', () => {
@@ -499,6 +523,7 @@ describe('immutable simulation command/checkpoint protocol', () => {
       ok: true, requestId: 'advance',
       result: { executedSteps: 3, remainingSteps: 4, step: 3 },
     });
+    expect(messages.at(-1).result.fingerprint).toBe(messages.at(-1).checkpoint.stateFingerprint);
 
     const resumedMessages: any[] = [];
     const resumedEndpoint = createSimulationWorkerEndpoint(message => resumedMessages.push(message));

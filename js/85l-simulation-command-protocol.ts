@@ -342,6 +342,11 @@ function startSimulationCommandRuntime(startCommand: any): any {
 }
 
 function applySimulationCommand(runtime: any, command: any): any {
+  if (command?.type === 'advance') {
+    const result = _advanceSimulationForCheckpoint(runtime, command);
+    if (result.status !== 'cancelled') result.fingerprint = simulationStateFingerprint(runtime);
+    return result;
+  }
   _simulationAssertCommand(command);
   if (!runtime?.sim) throw new Error('simulation runtime is not initialized');
   if (command.type === 'start') throw new Error('start requires a new runtime');
@@ -407,7 +412,15 @@ function applySimulationCommand(runtime: any, command: any): any {
       fingerprint: simulationStateFingerprint(runtime),
     };
   }
-  if (command.type !== 'advance') throw new Error(`unsupported simulation command '${command.type}'`);
+  throw new Error(`unsupported simulation command '${command.type}'`);
+}
+
+// Consumers that only need the log and a subsequent checkpoint can skip
+// projecting every voxel twice. Never cache a digest across calls. A player
+// edit can change the state without changing the step or the command cursor.
+function _advanceSimulationForCheckpoint(runtime: any, command: any): any {
+  _simulationAssertCommand(command, 'advance');
+  if (!runtime?.sim) throw new Error('simulation runtime is not initialized');
   if (runtime.status === 'cancelled') {
     return { status: 'cancelled', step: runtime.sim.step, executedSteps: 0, lastLog: [] };
   }
@@ -424,7 +437,6 @@ function applySimulationCommand(runtime: any, command: any): any {
     step: runtime.sim.step,
     executedSteps: command.steps,
     lastLog,
-    fingerprint: simulationStateFingerprint(runtime),
   };
 }
 
@@ -468,6 +480,8 @@ function restoreSimulationCommandRuntime(checkpointInput: any): any {
       runtime.status = 'ready';
       runtime.cancelReason = null;
       _simulationAppendCommand(runtime, command);
+    } else if (command.type === 'advance') {
+      _advanceSimulationForCheckpoint(runtime, command);
     } else {
       applySimulationCommand(runtime, command);
     }
@@ -637,7 +651,7 @@ async function runSimulationProgressively(
       break;
     }
     const count = Math.min(chunkSteps, total - completed);
-    applySimulationCommand(runtime, makeSimulationAdvanceCommand(count));
+    _advanceSimulationForCheckpoint(runtime, makeSimulationAdvanceCommand(count));
     completed += count;
     if (typeof opts.onProgress === 'function') {
       opts.onProgress(_simulationJsonClone({
@@ -673,16 +687,20 @@ function createSimulationWorkerEndpoint(send: (message: any) => void): (message:
       let result: any;
       if (command.type === 'advance') {
         const chunk = Math.min(command.steps, Math.max(1, Math.trunc(message.maxChunkSteps || 4)));
-        result = applySimulationCommand(runtime, makeSimulationAdvanceCommand(chunk));
+        result = _advanceSimulationForCheckpoint(runtime, makeSimulationAdvanceCommand(chunk));
         result.remainingSteps = command.steps - chunk;
       } else if (command.type !== 'start') result = applySimulationCommand(runtime, command);
       else result = { status: runtime.status, step: runtime.sim.step };
+      const checkpoint = createSimulationCheckpoint(runtime);
+      if (command.type === 'advance' && result.status !== 'cancelled') {
+        result.fingerprint = checkpoint.stateFingerprint;
+      }
       send({
         schema: SIMULATION_WORKER_MESSAGE_SCHEMA,
         requestId: message.requestId ?? null,
         ok: true,
         result: _simulationJsonClone(result),
-        checkpoint: createSimulationCheckpoint(runtime),
+        checkpoint,
       });
     } catch (error: any) {
       send({

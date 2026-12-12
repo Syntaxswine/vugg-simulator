@@ -20026,13 +20026,17 @@ function scenarioReplaySpecHash(spec) {
 // bonus span are explicit. The original seven edits remain in b4b575b6.
 // These rules can change other inputs even when a seed panel agrees, so they
 // require a new scientific identity. See PR28-RECONCILIATION-2026-10-23.md.
-const SIM_VERSION = 286;
+// v287 — Stable Creative fluid transport. Subdivide large coefficients
+// using the maximum degree of each stencil. The radial clock advances
+// once per geological step. Default-rate chemistry uses the original pass.
+const SIM_VERSION = 287;
 // Human-auditable semantic identity for the load-bearing scientific choices.
 // SIM_VERSION says "behavior changed"; this digest says WHICH interpretation
 // a saved recipe, strip, or machine-readable result used. Update it whenever
 // any token's meaning changes, even if a developer forgets a version bump—the
 // mismatch guards then fail loudly instead of allowing provenance drift.
 const MODEL_DIGEST = [
+    'fluid-diffusion:explicit-neumann+floor-rate-times-max-degree-plus-one-passes+voxel6-wall4+single-depth-clock-v1',
     'Pfluid:kbar-0.001..4.4',
     'Ksp-pressure:SUPCRTBL-delta-logK-reaction-grid+density-mask+continuous-temperature-edge-hold+no-pressure-extrapolation-v2',
     'sulfate-Ksp:USGS-PHREEQC-wateq4f-analytic5+explicit-temperature-envelope-v1',
@@ -31181,6 +31185,15 @@ const _restoreWallMeshTopologyInternal = (mesh, ringCount, cellsPerRing) => {
     // deriving physical area, normals, paths, or control volumes.
     mesh.indices = Array.from(topology.indices);
 };
+// Explicit diffusion mixes degree * rate of the cell with its neighbors.
+// Keep a strictly positive self weight, including at exactly 1/degree, so
+// round-off cannot produce a negative pulse and alternating cells still mix.
+// The two Creative controls express a whole-step coefficient in [0, 1].
+function fluidDiffusionSubsteps(rate, maxDegree) {
+    if (!Number.isFinite(rate) || rate > 1)
+        throw new RangeError('Fluid diffusion rate must be finite and at most 1');
+    return Math.floor(rate * maxDegree) + 1;
+}
 class WallMesh {
     constructor() {
         // ---- Structure (immutable after construction for a given mesh) ----
@@ -31489,6 +31502,13 @@ class WallMesh {
         // (cellIdx * fieldCount + fieldOffset) for tight inner-loop reads.
         const F = fieldNames.length;
         const snap = new Float64Array(this.numInterior * F);
+        const count = fluidDiffusionSubsteps(rate, 4);
+        for (let pass = 0; pass < count; pass++) {
+            this._diffuseSurfacePass(rate / count, fieldNames, adj, snap);
+        }
+    }
+    _diffuseSurfacePass(rate, fieldNames, adj, snap) {
+        const F = fieldNames.length;
         for (let i = 0; i < this.numInterior; i++) {
             const fluid = this.cells[i].fluid;
             if (!fluid)
@@ -37379,12 +37399,8 @@ class CavityVoxelGrid {
         if (!fieldNames || !fieldNames.length)
             return;
         const authority = _cavityVoxelGridAuthorityInternal(this);
-        const R = authority.ringCount;
-        const N = authority.cellsPerRing;
+        const count = fluidDiffusionSubsteps(rate, 6);
         const D = authority.depthCount;
-        const total = authority.voxelCount;
-        const voxels = authority.voxels;
-        const F = fieldNames.length;
         // Asymmetric stepping (see _DIFFUSE_DEEP_EVERY). dHi is the deepest
         // slab processed THIS step: on a "deep" step we run the whole column
         // (dHi = D-1); on the 3-of-4 "shallow" steps we only touch the
@@ -37397,6 +37413,20 @@ class CavityVoxelGrid {
             this._diffStep = 0;
         const deep = (this._diffStep++ % _DIFFUSE_DEEP_EVERY) === 0;
         const dHi = deep ? (D - 1) : Math.min(1, D - 1);
+        // Substeps exchange flux on the same edges. Advance the depth clock
+        // only once per geological step, and resnapshot each intermediate state.
+        for (let pass = 0; pass < count; pass++) {
+            this._diffuseVoxelPass(rate / count, fieldNames, dHi);
+        }
+    }
+    _diffuseVoxelPass(rate, fieldNames, dHi) {
+        const authority = _cavityVoxelGridAuthorityInternal(this);
+        const R = authority.ringCount;
+        const N = authority.cellsPerRing;
+        const D = authority.depthCount;
+        const total = authority.voxelCount;
+        const voxels = authority.voxels;
+        const F = fieldNames.length;
         // Snapshot buffer — pre-allocated and reused across calls to avoid
         // GC pressure (3 MB allocation per step would cripple perf
         // otherwise). Resized lazily if voxel count or field count changes.
@@ -86158,6 +86188,12 @@ function startSimulationCommandRuntime(startCommand) {
     };
 }
 function applySimulationCommand(runtime, command) {
+    if (command?.type === 'advance') {
+        const result = _advanceSimulationForCheckpoint(runtime, command);
+        if (result.status !== 'cancelled')
+            result.fingerprint = simulationStateFingerprint(runtime);
+        return result;
+    }
     _simulationAssertCommand(command);
     if (!runtime?.sim)
         throw new Error('simulation runtime is not initialized');
@@ -86228,8 +86264,15 @@ function applySimulationCommand(runtime, command) {
             fingerprint: simulationStateFingerprint(runtime),
         };
     }
-    if (command.type !== 'advance')
-        throw new Error(`unsupported simulation command '${command.type}'`);
+    throw new Error(`unsupported simulation command '${command.type}'`);
+}
+// Consumers that only need the log and a subsequent checkpoint can skip
+// projecting every voxel twice. Never cache a digest across calls. A player
+// edit can change the state without changing the step or the command cursor.
+function _advanceSimulationForCheckpoint(runtime, command) {
+    _simulationAssertCommand(command, 'advance');
+    if (!runtime?.sim)
+        throw new Error('simulation runtime is not initialized');
     if (runtime.status === 'cancelled') {
         return { status: 'cancelled', step: runtime.sim.step, executedSteps: 0, lastLog: [] };
     }
@@ -86247,7 +86290,6 @@ function applySimulationCommand(runtime, command) {
         step: runtime.sim.step,
         executedSteps: command.steps,
         lastLog,
-        fingerprint: simulationStateFingerprint(runtime),
     };
 }
 function createSimulationCheckpoint(runtime) {
@@ -86294,6 +86336,9 @@ function restoreSimulationCommandRuntime(checkpointInput) {
             runtime.status = 'ready';
             runtime.cancelReason = null;
             _simulationAppendCommand(runtime, command);
+        }
+        else if (command.type === 'advance') {
+            _advanceSimulationForCheckpoint(runtime, command);
         }
         else {
             applySimulationCommand(runtime, command);
@@ -86458,7 +86503,7 @@ async function runSimulationProgressively(runtime, steps, opts = {}) {
             break;
         }
         const count = Math.min(chunkSteps, total - completed);
-        applySimulationCommand(runtime, makeSimulationAdvanceCommand(count));
+        _advanceSimulationForCheckpoint(runtime, makeSimulationAdvanceCommand(count));
         completed += count;
         if (typeof opts.onProgress === 'function') {
             opts.onProgress(_simulationJsonClone({
@@ -86497,19 +86542,23 @@ function createSimulationWorkerEndpoint(send) {
             let result;
             if (command.type === 'advance') {
                 const chunk = Math.min(command.steps, Math.max(1, Math.trunc(message.maxChunkSteps || 4)));
-                result = applySimulationCommand(runtime, makeSimulationAdvanceCommand(chunk));
+                result = _advanceSimulationForCheckpoint(runtime, makeSimulationAdvanceCommand(chunk));
                 result.remainingSteps = command.steps - chunk;
             }
             else if (command.type !== 'start')
                 result = applySimulationCommand(runtime, command);
             else
                 result = { status: runtime.status, step: runtime.sim.step };
+            const checkpoint = createSimulationCheckpoint(runtime);
+            if (command.type === 'advance' && result.status !== 'cancelled') {
+                result.fingerprint = checkpoint.stateFingerprint;
+            }
             send({
                 schema: SIMULATION_WORKER_MESSAGE_SCHEMA,
                 requestId: message.requestId ?? null,
                 ok: true,
                 result: _simulationJsonClone(result),
-                checkpoint: createSimulationCheckpoint(runtime),
+                checkpoint,
             });
         }
         catch (error) {
@@ -90311,7 +90360,7 @@ async function runSimulation() {
     for (let s = 0; s < totalSteps; s++) {
         let log;
         try {
-            const commandResult = applySimulationCommand(commandRuntime, makeSimulationAdvanceCommand(1));
+            const commandResult = _advanceSimulationForCheckpoint(commandRuntime, makeSimulationAdvanceCommand(1));
             log = commandResult.lastLog;
         }
         catch (error) {

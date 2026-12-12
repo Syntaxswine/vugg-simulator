@@ -1064,16 +1064,18 @@ async function runWorkflow(driver, diagnostics) {
   // the physical state is identical. Prove that boundary in the producing
   // browser before commissioning replacement pins. Copies used for this
   // comparison never enter saves, simulation state, or published run products.
-  const identityReference = process.argv.includes('--recipe-identity-proof') ? {
-    browser: JSON.parse(readFileSync(path.join(ROOT, 'archive/evidence/guided-tutorial-browser-v285.json'), 'utf8')),
-    strip: JSON.parse(readFileSync(path.join(ROOT, 'archive/strips/v285/cooling.json'), 'utf8')),
+  const previousSim = process.argv.includes('--diffusion-identity-proof') ? 286
+    : process.argv.includes('--recipe-identity-proof') ? 285 : null;
+  const identityReference = previousSim ? {
+    browser: JSON.parse(readFileSync(path.join(ROOT, `archive/evidence/guided-tutorial-browser-v${previousSim}.json`), 'utf8')),
+    strip: JSON.parse(readFileSync(path.join(ROOT, `archive/strips/v${previousSim}/cooling.json`), 'utf8')),
   } : null;
   const recipeIdentityProof = identityReference ? {schema: 'recipe-identity-browser-proof-v1',
-    reference_sim: 285, actual_sim: SIM_VERSION, comparison_only_identity_substitution: true,
+    reference_sim: previousSim, actual_sim: SIM_VERSION, comparison_only_identity_substitution: true,
     observations: [], download: null} : null;
   const verifyIdentityOnly = async (expression, identity) => {
     if (!identityReference) return;
-    assert.equal(SIM_VERSION, 286, 'This bounded commissioning proof is only for SIM286');
+    assert.equal(SIM_VERSION, previousSim + 1, 'Only compare adjacent commissioned models');
     const prior = ['creative', 'simulation', 'save_load_policy', 'skip_cleanup']
       .map(key => identityReference.browser.payload.journeys[key].geology_preservation.before)
       .find(value => value.runtime === identity.runtime && value.scenario === identity.scenario && value.step === identity.step);
@@ -1081,7 +1083,7 @@ async function runWorkflow(driver, diagnostics) {
     const proof = await driver.evaluate(`(() => {
       const sim = ${expression}, projection = simulationStateProjection(sim);
       const actual = simulationStateFingerprint(sim);
-      const comparison = {...projection, simVersion: 285,
+      const comparison = {...projection, simVersion: ${previousSim},
         modelDigest: ${JSON.stringify(identityReference?.strip.model_digest)}};
       return {actual, priorIdentityOnly: sha256HexUtf8(JSON.stringify(comparison)),
         originalStillUnchanged: actual === simulationStateFingerprint(sim)};
@@ -1933,7 +1935,7 @@ async function runWorkflow(driver, diagnostics) {
       const proof = await driver.evaluate(`(async () => {
         const input = Uint8Array.from(atob(${JSON.stringify(actual.toString('base64'))}), c => c.charCodeAt(0));
         const ds = await stripDeserialize(input);
-        const comparison = {...ds, manifest: {...ds.manifest, sim_version: 285,
+        const comparison = {...ds, manifest: {...ds.manifest, sim_version: ${previousSim},
           model_digest: ${JSON.stringify(identityReference?.strip.model_digest)}}};
         const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), n => n.toString(16).padStart(2,'0')).join('');
         const raw = await stripSerialize(ds, false);
@@ -2095,6 +2097,7 @@ async function runWorkflow(driver, diagnostics) {
     await driver.setValue('#steps', 120);
     await driver.click('#btn-grow');
     await driver.waitFor(`!!document.querySelector('.simulation-precompute')`, 'Simulation precompute');
+    const cancelStarted = performance.now();
     await driver.key('n', 'KeyN', 78);
     await driver.waitFor(
       `getComputedStyle(document.querySelector('#new-game-panel')).display !== 'none'`,
@@ -2106,6 +2109,7 @@ async function runWorkflow(driver, diagnostics) {
     })`);
     assert.ok(cancelled.step >= 0 && cancelled.step < 120, `cancelled at unexpected step ${cancelled.step}`);
     assert.equal(cancelled.growDisabled, false);
+    console.log(`[simulation] cancellation confirmed at step ${cancelled.step} after ${Math.round(performance.now() - cancelStarted)} ms including browser communication`);
     await delay(250);
     assert.equal(await driver.evaluate(`window.vugg.legendsSim?.step ?? -1`), cancelled.step);
   });
@@ -2907,6 +2911,7 @@ async function main() {
       browserProduct: diagnostics.browser_product,
       protocolVersion: diagnostics.protocol_version,
     });
+    console.log('[browser-workflow] runtime', JSON.stringify(diagnostics.browser_runtime));
     client = new CdpClient(version.webSocketDebuggerUrl);
     await client.open();
     await client.send('Browser.setDownloadBehavior', {
@@ -3039,8 +3044,10 @@ async function main() {
       );
       const output = writeGuidedTutorialBrowserReceipt(ROOT, receipt);
       if (workflow.recipeIdentityProof) {
-        await writeFile(path.join(ROOT, 'proposals/evidence/recipe-identity-browser-validation.json'),
-          JSON.stringify({base: 'e2142582c5fa69e6b0dff306ccdc84597533ad1f',
+        const diffusion = workflow.recipeIdentityProof.reference_sim === 286;
+        const name = diffusion ? 'diffusion' : 'recipe';
+        await writeFile(path.join(ROOT, `proposals/evidence/${name}-identity-browser-validation.json`),
+          JSON.stringify({base: diffusion ? 'da1d0b9e0f2845a2d16e503883e3e7144be84174' : 'e2142582c5fa69e6b0dff306ccdc84597533ad1f',
             execution_set_sha256: receipt.execution_set_sha256,
             producer_contract_sha256: receipt.producer_contract_sha256,
             browser_runtime: diagnostics.browser_runtime, ...workflow.recipeIdentityProof}, null, 2) + '\n');

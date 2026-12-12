@@ -1,0 +1,288 @@
+{
+  "base": "da1d0b9e0f2845a2d16e503883e3e7144be84174",
+  "scope": "Local measurements for review only",
+  "player_path": {
+    "baseline": [
+      {
+        "scenario": "tutorial_first_crystal",
+        "seed": 42,
+        "shapeSeed": 1,
+        "simVersion": 286,
+        "node": "v24.15.0",
+        "runs": 3,
+        "steps": 10,
+        "medianMs": {
+          "engine": 279.2,
+          "strip": 702.2,
+          "command": 1055.4,
+          "checkpoint": 1077.1,
+          "storage": 10.6,
+          "total": 3106.7,
+          "worstStep": 438.6
+        },
+        "worstStepMs": 471.2,
+        "finalFingerprint": "13714e38270ddebe918a48a54a585938377ca635d39846de07156be83746451b"
+      },
+      {
+        "scenario": "mvt",
+        "seed": 42,
+        "shapeSeed": 3,
+        "simVersion": 286,
+        "node": "v24.15.0",
+        "runs": 3,
+        "steps": 10,
+        "medianMs": {
+          "engine": 321.3,
+          "strip": 700.4,
+          "command": 1132.2,
+          "checkpoint": 1179.3,
+          "storage": 11.2,
+          "total": 3371.7,
+          "worstStep": 448.3
+        },
+        "worstStepMs": 507.8,
+        "finalFingerprint": "fcc8210dfdb0bfefa6cb07ff63a4cb445e313a2dfab43a706d7eb09dde0d4da4"
+      },
+      {
+        "scenario": "bisbee",
+        "seed": 42,
+        "shapeSeed": 13,
+        "simVersion": 286,
+        "node": "v24.15.0",
+        "runs": 3,
+        "steps": 10,
+        "medianMs": {
+          "engine": 3109.9,
+          "strip": 707.4,
+          "command": 1484,
+          "checkpoint": 1554,
+          "storage": 11,
+          "total": 6922.1,
+          "worstStep": 899.4
+        },
+        "worstStepMs": 903.7,
+        "finalFingerprint": "686591a7792be899c6e365b35d1ff3f7abf65e41cc6f1b8413ba5bd983e0b264"
+      }
+    ],
+    "current": [
+      {
+        "scenario": "tutorial_first_crystal",
+        "seed": 42,
+        "shapeSeed": 1,
+        "simVersion": 287,
+        "node": "v24.15.0",
+        "runs": 3,
+        "steps": 10,
+        "medianMs": {
+          "engine": 270.6,
+          "strip": 656,
+          "command": 0.9,
+          "checkpoint": 1005.1,
+          "storage": 10.8,
+          "total": 1935.6,
+          "worstStep": 304.1
+        },
+        "worstStepMs": 312.6,
+        "finalFingerprint": "042d438b7df4d6483eab7fc27eeef0d051e4f6b2ca2aaa2895ee31786b557e1f"
+      },
+      {
+        "scenario": "mvt",
+        "seed": 42,
+        "shapeSeed": 3,
+        "simVersion": 287,
+        "node": "v24.15.0",
+        "runs": 3,
+        "steps": 10,
+        "medianMs": {
+          "engine": 301.1,
+          "strip": 684.4,
+          "command": 0.9,
+          "checkpoint": 1078.6,
+          "storage": 10.6,
+          "total": 2084.3,
+          "worstStep": 313.7
+        },
+        "worstStepMs": 393.8,
+        "finalFingerprint": "7c3baa3111075f13b4231225b1238482c83c95c02160b6da60550828c403de08"
+      },
+      {
+        "scenario": "bisbee",
+        "seed": 42,
+        "shapeSeed": 13,
+        "simVersion": 287,
+        "node": "v24.15.0",
+        "runs": 3,
+        "steps": 10,
+        "medianMs": {
+          "engine": 2954.9,
+          "strip": 704.6,
+          "command": 0.9,
+          "checkpoint": 1411.1,
+          "storage": 10.8,
+          "total": 5081.8,
+          "worstStep": 705.3
+        },
+        "worstStepMs": 711.3,
+        "finalFingerprint": "33c702fb064e2e94530d49f48992565d113adec53e96679097bc07d4a595d2f1"
+      }
+    ]
+  },
+  "matching_node_samples": [
+    {
+      "id": "tutorial_mn_calcite",
+      "i": 0,
+      "physics": "b3799720df5d2a45a8bf91ab8c09a4d04329e028394e33749b45fd227660ee3a",
+      "strip": "64917041bf4b8cee3aed8fe6a5c97c6acaa32510ca7d532d0dd07b8d084a45f6"
+    },
+    {
+      "id": "tutorial_travertine",
+      "i": 0,
+      "physics": "3e4e190d75299d42f80df32490f28633212fff42974e2602a49f43d1021ce4d0",
+      "strip": "2a507536e2b7f1888f7ac217d3f894c74dfa2ebd8e41a0e6ca2fe9d802cdab3f"
+    },
+    {
+      "id": "tutorial_travertine",
+      "i": 1,
+      "physics": "c6f51e12457a7fa9d1d74c40845a868d24cb8c5a7cdfcfbb37f71e08bce3c8d9",
+      "strip": "11a2735cfc42b882ec9c62cc672f21953c770c1387e5eaa53e7f741738e9fc93"
+    },
+    {
+      "id": "tutorial_travertine",
+      "i": 10,
+      "physics": "c03ca740f8ecf859229a1dfd1b6dabfb95a3873b7c05dbb880d4a039135f26c5",
+      "strip": "3865c5864a88ea0969cfa7e21b26fdac57ae224025d2277fbeaebdd7f20d9a39"
+    },
+    {
+      "id": "tutorial_travertine",
+      "i": 20,
+      "physics": "37b80872d59c6bd0dfb52b7a9cfefa45bbcc56fc1bf5d834b2d375c4ff63113d",
+      "strip": "02d207690dbcc897b66bf0ac047be00c079d03f2586b2a6b3551d446aadfa7c3"
+    },
+    {
+      "id": "tutorial_travertine",
+      "i": 30,
+      "physics": "5f0b239d870f3a7ee2d4316449bbeeb2dd177822f1f37949d2da7a1fac513a97",
+      "strip": "62caecc6665a40a6f5fbd9bc581893ec11b2a000f5df9c386a9b541e309768bf"
+    },
+    {
+      "id": "tutorial_travertine",
+      "i": 40,
+      "physics": "0cfc42a9399497e3d00a801710fd18b77f89930809cb2a0045cfbc5e6fee8a6f",
+      "strip": "495056bba4c272bd6cf869920095ea14690cc61548a22688d408dbd731243557"
+    },
+    {
+      "id": "tutorial_travertine",
+      "i": 50,
+      "physics": "aa5f3838523db007c197f100b639f65a4e25a8d538f2eb68470e0f9460d84e73",
+      "strip": "f3c2ac7c6d880eb43d89433b25960deeed014769aa37a63b51fed7d63562e714"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 0,
+      "physics": "4407ffbb563167a87616b341275e4d45914ea4f25473d5ce55b11f3b0673dfaf",
+      "strip": "b46c7b7d29eff298c1a4f6c3ac849bef5edab81ed1a1c71cad0b2fa491e1a84d"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 1,
+      "physics": "be19443c77f75992635d4fe1488f73163062c9c3dcc3203e8f289ccc95c53fea",
+      "strip": "cb7e8fb986fa49dff89b943e5427ab3bdb97095da540bb931f982eeb8d6941ec"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 10,
+      "physics": "1792a86b12263e8edefb76abd56170b7a8fa5b15c7962db09c245c85f1f57e94",
+      "strip": "bf2e5e8f39f5336dc3e700697a58ca20360fe8a3aeee8bb35fbe67ae97ca7de7"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 20,
+      "physics": "7255296ad0539ce065e25d89c02905ed086c39ec1cf62b19645c1093c1cb88a3",
+      "strip": "92f8aeb234b41b2b811380ed9b0fca1d0249c6b6146fc8ea4125302874bbd2e2"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 30,
+      "physics": "6b0ff07e8fad7ba1ba3f6d6b255d1aa782831e6e9e45cf95269da41808bfd564",
+      "strip": "0aa1609b46fcdb0e416d82be9c383412117608c9c35dfe7d2ce331a65a3fc495"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 40,
+      "physics": "f75a00926927c3abe271bfa5da4f6fcc81254657c80728dfda3b4fcb02970171",
+      "strip": "b4c47f56139f7dc4eb2a9dde69c1e281dd8e2f18590ba067a7cac9cdaf9e271a"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 50,
+      "physics": "bebb7470b5bac6ef0e571b7096a1386918ad98b950dfc25fd428d4764a802c47",
+      "strip": "45d9e74a8c2d773c56c81a92026ca3c10c3336ba2c759c065e795cbd447a0e88"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 60,
+      "physics": "9db613664c4fd1c08d621fc89e4f7f75324446daa654520af9e495b92e9a56eb",
+      "strip": "90d6fda8a425cbf238687a1ac2e936b894c4f697f49dede75e6be1d46ee707f1"
+    },
+    {
+      "id": "shigar_pegmatite",
+      "i": 70,
+      "physics": "32eb3895ae39ab8bceea9a47047544b1a0be6a4c0ec324c3658def150a0a0dd3",
+      "strip": "c598085e138deaace98a1a73d9bba804f80bb8d1c589e5d0726f5963e3b80be0"
+    },
+    {
+      "id": "tutorial_first_crystal",
+      "i": 0,
+      "physics": "b8b14b6ad707c62f4dea9ab80edfd8965103245d38074d393dc0a7c85b6c54f6",
+      "strip": "26a757e93c9b21ec75ef7d7595a106e3414ec69167e6c45f5f3bcc8e9e556c34"
+    },
+    {
+      "id": "tutorial_first_crystal",
+      "i": 1,
+      "physics": "ccafd5d55d7dfc2c174846f92b7ca5e30f5ccf4ff7b9887d2c20ca3c5621f731",
+      "strip": "cfc3541faeb0ff00b5c9547f0f97436538b8bb06792c1c2e733a5b8d681d9142"
+    },
+    {
+      "id": "tutorial_first_crystal",
+      "i": 10,
+      "physics": "544d5f6718b13abf597bc1c140314f85ec5a0604647e85e7b0705cc308c24f30",
+      "strip": "0d96479f2781b70c298a048898dba58af24f99a0ceeb45a327a3dad8ebc16eff"
+    },
+    {
+      "id": "mvt",
+      "i": 0,
+      "physics": "c8907cf73c41ea6d4b03eb06694d4abcd81cde69053b4dbd1bec9d31e8bf618b",
+      "strip": "26a757e93c9b21ec75ef7d7595a106e3414ec69167e6c45f5f3bcc8e9e556c34"
+    },
+    {
+      "id": "mvt",
+      "i": 1,
+      "physics": "d8241ac600c68aaf209c88398d575a4eb718aa94388dbf65385bdadd3d362dba",
+      "strip": "64c02373d4cc1a529cd787347a22687d915eab93c9fc0a63bdd923cbaea290e5"
+    },
+    {
+      "id": "mvt",
+      "i": 10,
+      "physics": "93d26e1756f53d8bae0270ec4cb653f5b7783aaafa32af6bcc86d0b79acc6380",
+      "strip": "26deae505830e81eb7476c0f76efa2fa1cadc0f68b989d52bc5d47a4491647bb"
+    },
+    {
+      "id": "bisbee",
+      "i": 0,
+      "physics": "1b4838315b1624be6f6fb653e061b620ecdf9755f84ab2cc43f2bce1946e2cbb",
+      "strip": "26a757e93c9b21ec75ef7d7595a106e3414ec69167e6c45f5f3bcc8e9e556c34"
+    },
+    {
+      "id": "bisbee",
+      "i": 1,
+      "physics": "1e26abf2f0c9889d6e307eb98d0284e7b4d59a1c726f98f78c897f1280279120",
+      "strip": "186f675dbea08ced073ac2852876fc178290e847f02642d039d0961c0556e9b3"
+    },
+    {
+      "id": "bisbee",
+      "i": 10,
+      "physics": "07aaffc9322f277d5c1e2f84c8a16c152fab252fe5c774175bb16803d3f23c59",
+      "strip": "d9248be5a20d784f571893951f197932bc243b844c23cfffc6102dc4de8d787f"
+    }
+  ]
+}

@@ -329,7 +329,7 @@ async function runSimulation() {
   for (let s = 0; s < totalSteps; s++) {
     let log;
     try {
-      const commandResult = applySimulationCommand(
+      const commandResult = _advanceSimulationForCheckpoint(
         commandRuntime,
         makeSimulationAdvanceCommand(1),
       );

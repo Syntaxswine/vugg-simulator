@@ -20,7 +20,7 @@
 // Replay path (snap-time): not tested here — snap doesn't bind a voxel
 // grid in v158 ([FIRM] F defers to v160).
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 declare const VugSimulator: any;
 declare const SCENARIOS: any;
@@ -297,6 +297,87 @@ describe('CavityVoxelGrid — Phase 1 (v158) data model', () => {
   });
 
   describe('diffuse — v160 real 3D Laplacian (_diffuseFull)', () => {
+    it('keeps positive self weight at every integer boundary on the grid and wall', () => {
+      const sim = makeSim();
+      const grid = sim.wall_state.voxelGridFor(sim);
+      const mesh = sim.wall_state.meshFor(sim);
+      // Require n > degree * rate. At equality a full-degree cell would
+      // retain zero of itself and alternating neighbors could simply swap.
+      // In particular, rate 1 needs seven voxel passes and five wall passes.
+      for (const [target, method, degree] of [
+        [grid, '_diffuseVoxelPass', 6],
+        [mesh, '_diffuseSurfacePass', 4],
+      ] as const) {
+        const pass = vi.spyOn(target, method);
+        try {
+          for (let k = 1; k <= degree; k++) {
+            for (const offset of [-1e-8, 0, 1e-8]) {
+              const rate = k / degree + offset;
+              if (rate > 1) continue;
+              pass.mockClear();
+              target.diffuse(rate, ['Ca']);
+              const count = offset < 0 ? k : k + 1;
+              expect(pass).toHaveBeenCalledTimes(count);
+              for (const [coefficient] of pass.mock.calls) {
+                expect(coefficient).toBe(rate / count);
+                expect(1 - degree * Number(coefficient)).toBeGreaterThan(0);
+              }
+            }
+          }
+        } finally {
+          pass.mockRestore();
+        }
+      }
+    });
+
+    it('keeps the Creative range conservative and positive without changing the default pulse', () => {
+      const sim = makeSim();
+      const grid = sim.wall_state.voxelGridFor(sim);
+      const center = sim.fluidAtVoxel(2, 4, 1);
+      for (const rate of [0, 0.05, 0.16, 1 / 6, 0.17, 0.2, 1]) {
+        for (const {fluid} of grid.voxels) { fluid.Ca = 0; fluid.Cl = 12; }
+        center.Ca = 100;
+        grid._diffStep = 0;
+        sim.inter_ring_diffusion_rate = rate;
+        sim._diffuseRingState();
+        expect(grid._diffStep).toBe(rate === 0 ? 0 : 1);
+        const values = grid.voxels.map((v: any) => v.fluid.Ca);
+        expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
+        expect(Math.max(...values)).toBeLessThanOrEqual(100);
+        expect(values.reduce((a: number, b: number) => a + b, 0)).toBeCloseTo(100, 10);
+        expect(grid.voxels.every((v: any) => v.fluid.Cl === 12)).toBe(true);
+        if (rate === 0) expect(center.Ca).toBe(100);
+        else expect(sim.fluidAtVoxel(2, 4, 2).Ca).toBeGreaterThan(0);
+        // Two passes at 1/12 retain half per pass. Six neighbors each
+        // return 1/12 of the 1/12 they received on the first pass.
+        if (rate === 1 / 6) expect(center.Ca).toBeCloseTo(100 * (0.5 ** 2 + 6 / 144), 10);
+        if (rate === 0.05) {
+          expect(center.Ca).toBe(70);
+          expect(values.filter((v: number) => v === 5)).toHaveLength(6);
+        }
+      }
+      expect(() => grid.diffuse(Infinity, ['Ca'])).toThrow('diffusion rate');
+      expect(grid._diffStep).toBe(1);
+      const deep = sim.fluidAtVoxel(2, 4, 2);
+      const frozen = deep.Ca;
+      for (let i = 0; i < 3; i++) grid.diffuse(1, ['Ca']);
+      expect(deep.Ca).toBe(frozen);
+      grid.diffuse(1, ['Ca']);
+      expect(deep.Ca).not.toBe(frozen);
+    });
+
+    it('also conserves a high-rate pulse across the wall mesh seam and pole', () => {
+      const sim = makeSim();
+      const mesh = sim.wall_state.meshFor(sim);
+      for (const cell of mesh.cells) cell.fluid.Ca = 0;
+      mesh.cells[0].fluid.Ca = 100;
+      mesh.diffuse(1, ['Ca']);
+      const values = mesh.cells.map((cell: any) => cell.fluid.Ca);
+      expect(values[sim.wall_state.cells_per_ring - 1]).toBeGreaterThan(0);
+      expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
+      expect(values.reduce((a: number, b: number) => a + b, 0)).toBeCloseTo(100, 10);
+    });
+
     it('radial diffusion replenishes a depleted wall cell from the interior reservoir', () => {
       const sim = makeSim();
       const grid = sim.wall_state.voxelGridFor(sim);

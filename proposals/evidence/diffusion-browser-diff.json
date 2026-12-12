@@ -1,0 +1,94 @@
+{
+  "source": "Owned browser workflow with --diffusion-identity-proof",
+  "comparison": "archive/evidence/guided-tutorial-browser-v286.json payload",
+  "verifier_git_blob": "a4ab10eb8f7182ea0875706c9e4a7248482f13b8",
+  "status": "Rejected by the unchanged verifier. Observations only.",
+  "error": "guided tutorial browser receipt does not preserve exact Creative completion geology",
+  "differences": [
+    {
+      "field": "journeys.sim_version",
+      "archived": 286,
+      "observed": 287
+    },
+    {
+      "field": "journeys.creative.geology_preservation.before.fingerprint",
+      "archived": "d80458bd7961420bed562e9332097f52bca126e5b7339ed509dfde6f21d9dd2e",
+      "observed": "382a795c7ceae8810ed1385e590d652332d069e1f8c9b2f843312bb6f2be48d5"
+    },
+    {
+      "field": "journeys.creative.geology_preservation.after.fingerprint",
+      "archived": "d80458bd7961420bed562e9332097f52bca126e5b7339ed509dfde6f21d9dd2e",
+      "observed": "382a795c7ceae8810ed1385e590d652332d069e1f8c9b2f843312bb6f2be48d5"
+    },
+    {
+      "field": "journeys.simulation.geology_preservation.before.fingerprint",
+      "archived": "abc30f8feb9d70dc1a8f65f353a6db69ce2747db94736831ba688bcfa3e3c175",
+      "observed": "9d04823c7ed0ef845d60819db83b687fb85f0e490235459ba56609863b76b4ad"
+    },
+    {
+      "field": "journeys.simulation.geology_preservation.before.run_id",
+      "archived": "f93d958d2c1712a8bb0edadb380eae12ad2e8aea5fa86d0e48545c1ad3f5e91c",
+      "observed": "646ae8d96343bdae1909ade833427cb2b05d93e3ef36c78cf121d8ff7e2286e3"
+    },
+    {
+      "field": "journeys.simulation.geology_preservation.after.fingerprint",
+      "archived": "abc30f8feb9d70dc1a8f65f353a6db69ce2747db94736831ba688bcfa3e3c175",
+      "observed": "9d04823c7ed0ef845d60819db83b687fb85f0e490235459ba56609863b76b4ad"
+    },
+    {
+      "field": "journeys.simulation.geology_preservation.after.run_id",
+      "archived": "f93d958d2c1712a8bb0edadb380eae12ad2e8aea5fa86d0e48545c1ad3f5e91c",
+      "observed": "646ae8d96343bdae1909ade833427cb2b05d93e3ef36c78cf121d8ff7e2286e3"
+    },
+    {
+      "field": "journeys.save_load_policy.geology_preservation.before.fingerprint",
+      "archived": "6bcf29745bd395224c376443d0f414d3f66279208a943071272991607d3642ac",
+      "observed": "f194e4881bb2adb6c4c6575944a6bce40077ebd4a7855dc9c754b64a4de2e3ec"
+    },
+    {
+      "field": "journeys.save_load_policy.geology_preservation.after.fingerprint",
+      "archived": "6bcf29745bd395224c376443d0f414d3f66279208a943071272991607d3642ac",
+      "observed": "f194e4881bb2adb6c4c6575944a6bce40077ebd4a7855dc9c754b64a4de2e3ec"
+    },
+    {
+      "field": "journeys.skip_cleanup.geology_preservation.before.fingerprint",
+      "archived": "4cf1565bc377654f02a2dee0a5c1e096c1163978a44e02287fb0a62563915289",
+      "observed": "fb06c1c70c6569ccd93672f46fba92fd37c7e3ea205819a8be64bdc0917e9355"
+    },
+    {
+      "field": "journeys.skip_cleanup.geology_preservation.after.fingerprint",
+      "archived": "4cf1565bc377654f02a2dee0a5c1e096c1163978a44e02287fb0a62563915289",
+      "observed": "fb06c1c70c6569ccd93672f46fba92fd37c7e3ea205819a8be64bdc0917e9355"
+    },
+    {
+      "field": "journeys.player_surfaces.strip_view.download_sha256",
+      "archived": "08383b2dec0d77d414c9e6d060f9236fe25d1ddecdda88230e18ace3ac27490f",
+      "observed": "6e69f4be1acfe1644cd40a93636acd7329eb744f66881c6d0457118ffd4dfe10"
+    },
+    {
+      "field": "journeys.player_surfaces.strip_view.imported_key",
+      "archived": "imported:shigar_pegmatite@42#42@sha256-f93d958d2c1712a8bb0edadb380eae12ad2e8aea5fa86d0e48545c1ad3f5e91c",
+      "observed": "imported:shigar_pegmatite@42#42@sha256-646ae8d96343bdae1909ade833427cb2b05d93e3ef36c78cf121d8ff7e2286e3"
+    },
+    {
+      "field": "journeys.player_surfaces.strip_view.dataset_digest_sha256",
+      "archived": "f93d958d2c1712a8bb0edadb380eae12ad2e8aea5fa86d0e48545c1ad3f5e91c",
+      "observed": "646ae8d96343bdae1909ade833427cb2b05d93e3ef36c78cf121d8ff7e2286e3"
+    },
+    {
+      "field": "journeys.player_surfaces.strip_view.imported_digest_sha256",
+      "archived": "f93d958d2c1712a8bb0edadb380eae12ad2e8aea5fa86d0e48545c1ad3f5e91c",
+      "observed": "646ae8d96343bdae1909ade833427cb2b05d93e3ef36c78cf121d8ff7e2286e3"
+    },
+    {
+      "field": "browser_runtime.executable_sha256",
+      "archived": "46461accbdc87dc88a5bdd6d611be095dd6147db009863d794f742ca90662efa",
+      "observed": "254f2d9b3e3b260e3eec3890a437598dddc553eba2bcfd411028716359ee492a"
+    },
+    {
+      "field": "browser_runtime.devtools_browser_product",
+      "archived": "Chrome/156.0.8078.80",
+      "observed": "Chrome/158.0.8127.37"
+    }
+  ]
+}

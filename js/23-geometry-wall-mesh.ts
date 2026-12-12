@@ -191,6 +191,15 @@ const _restoreWallMeshTopologyInternal = (
   mesh.indices = Array.from(topology.indices);
 };
 
+// Explicit diffusion mixes degree * rate of the cell with its neighbors.
+// Keep a strictly positive self weight, including at exactly 1/degree, so
+// round-off cannot produce a negative pulse and alternating cells still mix.
+// The two Creative controls express a whole-step coefficient in [0, 1].
+function fluidDiffusionSubsteps(rate: number, maxDegree: number): number {
+  if (!Number.isFinite(rate) || rate > 1) throw new RangeError('Fluid diffusion rate must be finite and at most 1');
+  return Math.floor(rate * maxDegree) + 1;
+}
+
 class WallMesh {
   // Dynamic dataclass-style fields — runtime untouched, matches the
   // pattern of WallState / Crystal / WallCell.
@@ -504,6 +513,14 @@ class WallMesh {
     // (cellIdx * fieldCount + fieldOffset) for tight inner-loop reads.
     const F = fieldNames.length;
     const snap = new Float64Array(this.numInterior * F);
+    const count = fluidDiffusionSubsteps(rate, 4);
+    for (let pass = 0; pass < count; pass++) {
+      this._diffuseSurfacePass(rate / count, fieldNames, adj, snap);
+    }
+  }
+
+  _diffuseSurfacePass(rate, fieldNames, adj, snap) {
+    const F = fieldNames.length;
     for (let i = 0; i < this.numInterior; i++) {
       const fluid = this.cells[i].fluid;
       if (!fluid) continue;

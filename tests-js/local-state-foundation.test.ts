@@ -163,17 +163,26 @@ describe('pinned pre-foundation recipe witness',()=>{
       expect(JSON.parse(h.serializeLocalStateFoundation(sim))).toEqual(record);
     }finally{document.getElementById=oldGet;h.fortressReset();localStorage.clear();}
   });
-  it('loads a real v286 save captured at db2c17bd and reproduces its exact physical fingerprint',()=>{
+  it('blocks v286 replay and independently reproduces the default-rate fixture physics',()=>{
     const fixture=JSON.parse(fs.readFileSync('tests-js/fixtures/local-state-legacy-save-v286.json','utf8'));
     expect(fixture.sourceCommit).toBe('db2c17bdac4e7fd3dbcdad1fd03d23f6654d661d');
     const oldGet=document.getElementById.bind(document);
     document.getElementById=((id:string)=>id.startsWith('broth-')?null:oldGet(id)) as any;
     try{
       localStorage.clear();h.setFortressInstantLines(true);
-      expect(h._saveReplayCompatibility(fixture.record)).toEqual({ok:true,reason:''});
+      expect(h._saveReplayCompatibility(fixture.record)).toMatchObject({
+        ok:false,reason:expect.stringContaining('SIM identity mismatch'),
+      });
       expect(h.persistSaves([fixture.record])).toBe(true);
-      expect(h.loadSaveById(fixture.record.id)).toBe(true);
-      expect(h.simulationStateFingerprint(h._liveFortressSim())).toBe(fixture.stateFingerprint);
+      expect(h.loadSaves().find((r:any)=>r.id===fixture.record.id)).toEqual(fixture.record);
+      const {origin,actions,sim_version,model_digest}=fixture.record;
+      expect(actions).toEqual([{a:'wait'}]);
+      h.fortressBeginFromScenario(origin.scenario,origin.seed);
+      h.fortressStep('wait');
+      // Compare a projection only. Never relabel a save or bypass replay protection.
+      const projection={...h.simulationStateProjection(h._liveFortressSim()),
+        simVersion:sim_version,modelDigest:model_digest};
+      expect(h.sha256HexUtf8(JSON.stringify(projection))).toBe(fixture.stateFingerprint);
       expect(h.localStateFoundationFor(h._liveFortressSim())).toBeNull();
     }finally{document.getElementById=oldGet;h.fortressReset();localStorage.clear();}
   });

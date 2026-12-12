@@ -13143,7 +13143,10 @@
 // bonus span are explicit. The original seven edits remain in b4b575b6.
 // These rules can change other inputs even when a seed panel agrees, so they
 // require a new scientific identity. See PR28-RECONCILIATION-2026-10-23.md.
-const SIM_VERSION = 286;
+// v287 — Stable Creative fluid transport. Subdivide large coefficients
+// using the maximum degree of each stencil. The radial clock advances
+// once per geological step. Default-rate chemistry uses the original pass.
+const SIM_VERSION = 287;
 
 // Human-auditable semantic identity for the load-bearing scientific choices.
 // SIM_VERSION says "behavior changed"; this digest says WHICH interpretation
@@ -13151,6 +13154,7 @@ const SIM_VERSION = 286;
 // any token's meaning changes, even if a developer forgets a version bump—the
 // mismatch guards then fail loudly instead of allowing provenance drift.
 const MODEL_DIGEST = [
+  'fluid-diffusion:explicit-neumann+floor-rate-times-max-degree-plus-one-passes+voxel6-wall4+single-depth-clock-v1',
   'Pfluid:kbar-0.001..4.4',
   'Ksp-pressure:SUPCRTBL-delta-logK-reaction-grid+density-mask+continuous-temperature-edge-hold+no-pressure-extrapolation-v2',
   'sulfate-Ksp:USGS-PHREEQC-wateq4f-analytic5+explicit-temperature-envelope-v1',
